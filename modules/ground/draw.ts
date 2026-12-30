@@ -23,7 +23,7 @@ const BANDS = [
   { color: 0xf0ffb0, alpha: 0.14 },
   { color: 0xf0ffb0, alpha: 0.32 },
 ] as const;
-/** Flat colours until the engine draws effect layers in order; the drawn looks wait in content/sprites/worked.png (docs/engine-notes.md). */
+/** Flat colours; the drawn looks wait in content/sprites/worked.png (issue 22). */
 const LOOK_COLORS: Readonly<Record<number, { color: number; alpha: number }>> = {
   [DUG]: { color: 0x5a3a20, alpha: 0.82 },
   [MADE]: { color: 0xb98a50, alpha: 0.82 },

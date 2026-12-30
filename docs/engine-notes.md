@@ -1,9 +1,9 @@
 # Watershed: engine notes
 
-- **Targets:** Flagstone v1.4.0, the exact version every engine package
+- **Targets:** Flagstone v1.5.0, the exact version every engine package
   is pinned to. Written on v1.2.2; the saving facts
   were brought up to v1.3.0 on 2026-12-24, and every gap and known
-  problem was checked on v1.4.0 on 2026-12-27
+  problem was checked on v1.5.0 on 2026-12-30
 
 - **Packet made:** 2026-12-24
 
@@ -414,7 +414,7 @@ game counts on none of it.
 
 - **Needed for:** worked ground, water and crops, which are effects
   because they change no map tile (M1).
-- **Engine's answer:** not asked yet, and the same on v1.4.0. Read in the v1.3.0 renderer: the
+- **Engine's answer:** not asked yet, and the same on v1.5.0. Read in the v1.3.0 renderer: the
   `world` slot is drawn after a floor's sprites, and no slot lies between
   its ground tiles and its sprites.
 - **Stand-in in the game:** the ground module's browser part finds the
@@ -426,7 +426,7 @@ game counts on none of it.
 ### Modules are not told that the server stops
 
 - **Needed for:** saving the last minute of water on a normal stop (M1).
-- **Engine's answer:** not asked yet, and the same on v1.4.0. Read in the v1.3.0 server: `close`
+- **Engine's answer:** not asked yet, and the same on v1.5.0. Read in the v1.3.0 server: `close`
   saves, then drops the players; the only module hook that runs is
   `onPlayerLeave`.
 - **Stand-in in the game:** the water module writes everything unsaved
@@ -439,7 +439,7 @@ game counts on none of it.
 ### No sound loop that follows an entity
 
 - **Needed for:** the turning wheel's sound (M6).
-- **Engine's answer:** unconfirmed: not asked yet, and the same on v1.4.0. Read in the v1.3.0
+- **Engine's answer:** unconfirmed: not asked yet, and the same on v1.5.0. Read in the v1.3.0
   audio source: named loops exist in the browser, but they have no
   position. One-shot sounds do.
 - **Stand-in in the game:** the sound module's browser part plays a
@@ -534,6 +534,39 @@ in `setup`.
 The code of the chat, client, particles, ui, weather and renderer packages
 is the same as in 1.3.0, so the problems in them below are still open.
 
+### v1.5.0 (upgraded 2026-12-30)
+
+223 tests pass on 1.4.0 and on 1.5.0; one tested our own Escape and is gone, so
+222 are left. A save made on 1.4.0 loads with nothing
+lost. **The server changes the database at its first start** (character IDs are
+never used again), and 1.4.0 then refuses it: back up first, as "Update" in
+`docs/operations.md` says.
+
+What matters here:
+
+- **Escape closes the window opened last,** and Enter presses the button with the
+  focus. Our own Escape is gone from `modules/ground/keys.ts`. The engine still
+  gives a window no focus when it opens, so that half stays (issue 17).
+- **Effect layers draw by `order`** (issue 11). The tints of the survey overlay
+  had order 50 and lay under the crops only because of the old bug. They have a
+  layer of their own now, under the crops, so the signs of ailing crops stay in
+  sight. The drawn looks of worked ground can come now (issue 22).
+- **Windows end above the HUD and scroll,** but not here: see issue 14 under
+  "Known engine problems". Our stand-in `FIT` is gone, because the engine's own
+  limit overrides it.
+- **A phone shows the page at its real width.** At 390 pixels the board ran off
+  both sides and the tool bar off one. Rows of buttons wrap there now
+  (`modules/ground/paper.ts`).
+- **The page and the login say "Watershed"** (issue 15), and the dead "Global"
+  chat tab is gone (issue 10).
+- **A positional sound out of view is silent.** The longest range here is 14
+  tiles and the view reaches 24, so nothing that should be heard is lost.
+
+Looked at, and it changes nothing here: health and mana (no stats module), NPCs
+on narrow bridges (none patrol), `minTiles`, parties and guilds, the restore steps
+(`docs/operations.md` already moves the `-wal` and `-shm` files away), private
+map copies, and `--tw-ui-accent` and `--tw-ui-danger` (not used).
+
 ## Where the plan does not fit the engine
 
 Found at the kickoff by reading the installed 1.3.0 packages, not by
@@ -572,28 +605,21 @@ upgrade, and check each entry against the new version. An entry gives the
 problem, the stand-in and where it is in the code, when to remove it, and
 its issue here (label `engine`).
 
-All of these were checked on 1.4.0 on 2026-12-27 and are still there.
-An earlier issue was fixed in 1.4.0, and an earlier issue got its `mayBuild`.
+All of these were checked on 1.5.0 on 2026-12-30 and are still there.
 
-- **A dead "Global" chat tab (issue 10).** With the global channel off the
-  browser still shows its tab and takes `/g`, and what is said there is
-  answered "Not sent". No workaround; nothing waits on it.
-- **Windows grow past the page (issue 14).** The engine's windows have no
-  greatest height: the build window hid the tool bar and ran off a page of
-  1280 by 720. Stand-in: `FIT` in `modules/ground/paper.ts` ends them above
-  the tool bar and lets them scroll. Remove it when the engine does.
-- **Windows know no keyboard (issue 17).** A window that opens takes no focus,
-  and no key closes one. Stand-in: `modules/ground/keys.ts` gives it the focus
-  and lets Escape close it. The shop still drops the focus after a purchase.
-  Remove it when the engine does both.
-- **Enter on a button opens the chat (issue 18).** Space presses it. No
-  workaround; nothing waits on it.
+- **The build window hides the tool bar (issue 14).** 1.5.0 ends a window above
+  the HUD elements under it, but finds those by the exact class `tw-hud`
+  (`hudOf` in the client's `panels.js`). A HUD element that adds a class of its
+  own, as our tool bar does for its look, is passed over. So the build window
+  covers the tool bar, and in a narrow page the chat does. A window at the top
+  right also covers the bag below it. No workaround.
+- **A window that opens takes no focus (issue 17).** Stand-in:
+  `modules/ground/keys.ts` gives it the focus. The shop still drops the focus
+  after a purchase. Remove it when the engine does both.
 - **The bag needs a mouse (issue 19).** Moving, dropping, using and offering
   an item take dragging or a double click. No stand-in.
 - **Names over people are 10 pixels high (issue 20),** floating text 11, and
   the build window's ghost is only green or red. No stand-in.
-- **The login page and the tab say "Flagstone" (issue 15).** The engine's
-  page has a fixed title. No workaround; nothing waits on it.
 - **A click on somebody's head misses them (issue 16).** People are half a
   tile taller than their tile, and only a click on that tile counts. No
   workaround; nothing waits on it.
@@ -601,8 +627,3 @@ An earlier issue was fixed in 1.4.0, and an earlier issue got its `mayBuild`.
   The game holds still what it draws itself (`modules/ground/still.ts`), but
   weather, emitters on an entity and looping sprites are the engine's. No
   stand-in.
-- **Effect layers do not draw in order (issue 11).** In the browser the rects of
-  the `world` slot lie under its sprites, whatever `order` says. Golden
-  images draw them in order and do not show it. No workaround: worked ground
-  keeps flat colours, and its drawn looks (`content/sprites/worked.png`) wait.
-  Until then nothing opaque is drawn as a sprite where a rect must lie over it.
