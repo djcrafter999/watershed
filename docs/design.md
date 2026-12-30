@@ -505,7 +505,8 @@ The engine's own windows (bag, shop, talk) have the same frame and a dark page.
   or why it is not growing. Planting where the crop does not grow is
   allowed, and the player is told.
 - **Windows:** a window that opens takes the focus, Tab goes through its
-  buttons, Space presses them and Escape closes it.
+  buttons, Space or Enter presses them, and Escape closes the window opened
+  last.
 - **Never by colour alone:** every tint of the survey overlay has a sign of
   its own shape, an ailing crop has a drop (too wet) or a sun (too dry), and
   the map draws free, held and fallow plots differently. Text in windows is
