@@ -118,8 +118,8 @@ export function toolBar(
     position: 'bottom-right',
     mount(el) {
       layPaper();
-      el.classList.add('ws-paper');
-      el.style.cssText = 'padding:10px 12px';
+      el.classList.add('ws-paper', 'ws-bar');
+      el.style.cssText = 'padding:10px 12px;box-sizing:border-box';
       let last = '';
       ctx.onFrame(() => {
         const line = performance.now() < said.until ? said.line : '';
@@ -136,7 +136,7 @@ export function toolBar(
           b.dataset.tool = String(slot);
           b.setAttribute('aria-pressed', String(on));
           b.className = on ? 'ws-button ws-now' : 'ws-button';
-          b.style.cssText = 'width:68px;padding:5px 2px 4px;font-size:13px';
+          b.style.cssText = 'flex:0 1 68px;min-width:0;padding:5px 2px 4px;font-size:13px';
           const name = document.createElement('div');
           name.textContent = `${slot} ${tool.name}`;
           b.append(ctx.icon(tool.icon.sprite, tool.icon.animation, 28), name);

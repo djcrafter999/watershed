@@ -150,6 +150,7 @@ export const board = defineClient(boardModule, (ctx) => {
       el.append(page, canvas);
       const paint = painter(page, say);
       page.style.maxWidth = '512px';
+      page.classList.add('ws-wide');
       let painted: { chart: Chart; at: string } | undefined;
       ctx.onFrame(() => {
         if (!panel.isOpen) return;

@@ -24,6 +24,7 @@ const CSS = `
 .tw-panels :focus-visible:not(.tw-window) { outline: 3px solid #ffd35c; outline-offset: 1px; box-shadow: 0 0 0 5px #1d1719; }
 .tw-panels .tw-window:focus { outline: none; }
 .ws-paper strong { font-family: Georgia, 'Times New Roman', serif; font-size: 15px; }
+.ws-row { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; }
 .ws-button { padding: 4px 10px; border: 1px solid #8a6d45; border-radius: 3px; background: #f8f0d8; color: #35271a; font: inherit; cursor: pointer; }
 .ws-button:hover:not(:disabled) { background: #fff9e6; }
 .ws-button:disabled { cursor: default; }
@@ -38,6 +39,14 @@ const CSS = `
 .tw-chat .tw-chat-tabs button.active { background: #5a3f28; color: #fff3d2; }
 .tw-chat .tw-chat-log { background: #2c2118d0; }
 .tw-chat .tw-chat-input { background: #2c2118e6; border-color: #8a6d45; }
+/* A phone held upright: rows of buttons wrap, the tool bar and the board take the page's width, and a window at the side lies over the day and the weather. */
+@media (max-width: 700px) {
+  .ws-row { display: flex; flex-wrap: wrap; }
+  .ws-row > .ws-button { flex: 1 0 auto; }
+  .ws-bar { width: calc(100vw - 16px); }
+  .ws-wide { width: calc(100vw - 52px); }
+  .tw-panels .tw-dock-top-right { z-index: 1; }
+}
 `;
 const ID = 'watershed-paper';
 
