@@ -1,0 +1,82 @@
+{
+  "image": "works.png",
+  "frameWidth": 32,
+  "frameHeight": 32,
+  "animations": {
+    "idle": {
+      "frames": [
+        0
+      ],
+      "ms": 1000
+    },
+    "sluice_open": {
+      "frames": [
+        0
+      ],
+      "ms": 1000
+    },
+    "sluice_closed": {
+      "frames": [
+        1
+      ],
+      "ms": 1000
+    },
+    "weir": {
+      "frames": [
+        2
+      ],
+      "ms": 1000
+    },
+    "wheel": {
+      "frames": [
+        3
+      ],
+      "ms": 1000
+    },
+    "wheel_1": {
+      "frames": [
+        4
+      ],
+      "ms": 1000
+    },
+    "wheel_2": {
+      "frames": [
+        5
+      ],
+      "ms": 1000
+    },
+    "wheel_3": {
+      "frames": [
+        6
+      ],
+      "ms": 1000
+    },
+    "stew_stake": {
+      "frames": [
+        7
+      ],
+      "ms": 1000
+    },
+    "eel_trap": {
+      "frames": [
+        8
+      ],
+      "ms": 1000
+    },
+    "gauge": {
+      "frames": [
+        9
+      ],
+      "ms": 1000
+    },
+    "wheel_turning": {
+      "frames": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "ms": 140
+    }
+  }
+}

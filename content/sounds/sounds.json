@@ -1,0 +1,119 @@
+[
+  {
+    "id": "snd_water_trickle",
+    "file": "snd_water_trickle.ogg",
+    "volume": 0.5,
+    "positional": false,
+    "channel": "ambient"
+  },
+  {
+    "id": "snd_water_run",
+    "file": "snd_water_run.ogg",
+    "volume": 0.6,
+    "positional": false,
+    "channel": "ambient"
+  },
+  {
+    "id": "snd_water_roar",
+    "file": "snd_water_roar.ogg",
+    "volume": 0.75,
+    "positional": false,
+    "channel": "ambient"
+  },
+  {
+    "id": "snd_rain_loop",
+    "file": "snd_rain_loop.ogg",
+    "volume": 0.5,
+    "positional": false,
+    "channel": "ambient"
+  },
+  {
+    "id": "snd_downpour_loop",
+    "file": "snd_downpour_loop.ogg",
+    "volume": 0.7,
+    "positional": false,
+    "channel": "ambient"
+  },
+  {
+    "id": "snd_wheel_turn",
+    "file": "snd_wheel_turn.ogg",
+    "volume": 0.6,
+    "range": 10,
+    "pitchSpread": 0.04
+  },
+  {
+    "id": "snd_spade_dig",
+    "files": [
+      "snd_spade_dig_1.ogg",
+      "snd_spade_dig_2.ogg",
+      "snd_spade_dig_3.ogg"
+    ],
+    "volume": 0.7,
+    "range": 9,
+    "pitchSpread": 0.08
+  },
+  {
+    "id": "snd_barrow_tip",
+    "files": [
+      "snd_barrow_tip_1.ogg",
+      "snd_barrow_tip_2.ogg"
+    ],
+    "volume": 0.7,
+    "range": 9,
+    "pitchSpread": 0.08
+  },
+  {
+    "id": "snd_sluice_creak",
+    "file": "snd_sluice_creak.ogg",
+    "volume": 0.8,
+    "range": 12,
+    "pitchSpread": 0.05
+  },
+  {
+    "id": "snd_heron_call",
+    "file": "snd_heron_call.ogg",
+    "volume": 0.7,
+    "range": 14,
+    "pitchSpread": 0.08
+  },
+  {
+    "id": "snd_harvest_cut",
+    "file": "snd_harvest_cut.ogg",
+    "volume": 0.7,
+    "range": 9,
+    "pitchSpread": 0.08
+  },
+  {
+    "id": "snd_coin",
+    "file": "snd_coin.ogg",
+    "volume": 0.6,
+    "positional": false,
+    "pitchSpread": 0.03
+  },
+  {
+    "id": "snd_notice_pin",
+    "file": "snd_notice_pin.ogg",
+    "volume": 0.8,
+    "positional": false
+  },
+  {
+    "id": "snd_flood_bell",
+    "file": "snd_flood_bell.ogg",
+    "volume": 0.9,
+    "positional": false
+  },
+  {
+    "id": "mus_valley_day",
+    "file": "mus_valley_day.ogg",
+    "volume": 0.8,
+    "positional": false,
+    "channel": "music"
+  },
+  {
+    "id": "mus_valley_rain",
+    "file": "mus_valley_rain.ogg",
+    "volume": 0.8,
+    "positional": false,
+    "channel": "music"
+  }
+]

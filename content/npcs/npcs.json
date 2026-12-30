@@ -1,0 +1,47 @@
+[
+  {
+    "id": "miller_quern",
+    "name": "Barnaby Quern",
+    "sprite": "watershed:miller",
+    "faction": "valley",
+    "attackable": false
+  },
+  {
+    "id": "seedwife_marle",
+    "name": "Idony Marle",
+    "sprite": "watershed:seedwife",
+    "faction": "valley",
+    "attackable": false
+  },
+  {
+    "id": "carter_pellow",
+    "name": "Wat Pellow",
+    "sprite": "watershed:carter",
+    "faction": "valley",
+    "attackable": false
+  },
+  {
+    "id": "heron",
+    "name": "Heron",
+    "sprite": "watershed:heron",
+    "faction": "valley",
+    "attackable": false,
+    "speedMs": 700,
+    "behaviour": {
+      "wander": 3,
+      "wanderChance": 0.05
+    }
+  },
+  {
+    "id": "duck",
+    "name": "Duck",
+    "sprite": "watershed:duck",
+    "faction": "valley",
+    "attackable": false,
+    "speedMs": 600,
+    "behaviour": {
+      "wander": 6,
+      "wanderChance": 0.1
+    }
+  }
+]

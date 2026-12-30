@@ -1,0 +1,125 @@
+[
+  {
+    "id": "crop_barley",
+    "name": "Barley",
+    "seed": "watershed:barley_seed",
+    "wetness": {
+      "min": 1,
+      "max": 2
+    },
+    "hours": 72,
+    "harvest": {
+      "item": "watershed:barley",
+      "count": 3
+    },
+    "rooks": "watershed:build_scarecrow"
+  },
+  {
+    "id": "crop_rice",
+    "name": "Rice",
+    "seed": "watershed:rice_seed",
+    "wetness": {
+      "min": 4,
+      "max": 4
+    },
+    "hours": 120,
+    "harvest": {
+      "item": "watershed:rice",
+      "count": 3
+    },
+    "rooks": "watershed:build_scarecrow",
+    "learned": "watershed:knows_rice"
+  },
+  {
+    "id": "crop_oats",
+    "name": "Oats",
+    "seed": "watershed:oat_seed",
+    "wetness": {
+      "min": 1,
+      "max": 3
+    },
+    "hours": 72,
+    "harvest": {
+      "item": "watershed:oats",
+      "count": 3
+    },
+    "rooks": "watershed:build_scarecrow"
+  },
+  {
+    "id": "crop_turnip",
+    "name": "Turnip",
+    "seed": "watershed:turnip_seed",
+    "wetness": {
+      "min": 2,
+      "max": 2
+    },
+    "hours": 48,
+    "harvest": {
+      "item": "watershed:turnip",
+      "count": 2
+    }
+  },
+  {
+    "id": "crop_flax",
+    "name": "Flax",
+    "seed": "watershed:flax_seed",
+    "wetness": {
+      "min": 2,
+      "max": 3
+    },
+    "hours": 96,
+    "harvest": {
+      "item": "watershed:flax",
+      "count": 2
+    },
+    "learned": "watershed:knows_flax"
+  },
+  {
+    "id": "crop_hops",
+    "name": "Hops",
+    "seed": "watershed:hop_sets",
+    "wetness": {
+      "min": 2,
+      "max": 2
+    },
+    "hours": 120,
+    "harvest": {
+      "item": "watershed:hops",
+      "count": 2
+    },
+    "beside": "watershed:build_hop_poles",
+    "learned": "watershed:knows_hops"
+  },
+  {
+    "id": "crop_cress",
+    "name": "Watercress",
+    "seed": "watershed:cress_slips",
+    "wetness": {
+      "min": 4,
+      "max": 4
+    },
+    "hours": 48,
+    "harvest": {
+      "item": "watershed:watercress",
+      "count": 3
+    },
+    "needsFlow": true,
+    "learned": "watershed:knows_cress"
+  },
+  {
+    "id": "crop_osier",
+    "name": "Osier",
+    "seed": "watershed:osier_setts",
+    "wetness": {
+      "min": 3,
+      "max": 4
+    },
+    "hours": 144,
+    "harvest": {
+      "item": "watershed:withies",
+      "count": 4
+    },
+    "regrowsTo": 72,
+    "learned": "watershed:knows_osier"
+  }
+]

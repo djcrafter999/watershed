@@ -1,0 +1,4 @@
+[
+  {"id":"start","type":"spawn_point","x":60,"y":8},
+  {"id":"test_plot","type":"building_plot","x":72,"y":24,"props":{"width":16,"height":12,"name":"Test plot"}}
+]

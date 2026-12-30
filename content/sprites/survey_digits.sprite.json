@@ -1,0 +1,15 @@
+{
+  "image": "survey_digits.png",
+  "frameWidth": 20,
+  "frameHeight": 16,
+  "anchor": {
+    "x": 0.5,
+    "y": 0.5
+  },
+  "animations": {
+    "idle": {
+      "frames": [0],
+      "ms": 1000
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "width": 512,
+  "height": 384,
+  "floors": [0],
+  "tilesets": ["watershed:meadow", "watershed:hamlet", "watershed:terrain"],
+  "layers": [
+    {
+      "id": "ground",
+      "pass": "ground"
+    }
+  ],
+  "persistence": {
+    "entities": true,
+    "tiles": true
+  },
+  "properties": {
+    "heightmap": "watershed:wend_valley",
+    "weather": "clear",
+    "tenancies": true
+  }
+}

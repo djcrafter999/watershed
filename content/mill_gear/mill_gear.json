@@ -1,0 +1,26 @@
+[
+  {
+    "id": "mill_barley",
+    "gear": "watershed:millstones",
+    "load": "watershed:barley",
+    "product": "watershed:flour"
+  },
+  {
+    "id": "mill_oats",
+    "gear": "watershed:millstones",
+    "load": "watershed:oats",
+    "product": "watershed:oatmeal"
+  },
+  {
+    "id": "mill_flax",
+    "gear": "watershed:fulling_stocks",
+    "load": "watershed:flax",
+    "product": "watershed:linen"
+  },
+  {
+    "id": "mill_rice",
+    "gear": "watershed:rice_huller",
+    "load": "watershed:rice",
+    "product": "watershed:hulled_rice"
+  }
+]

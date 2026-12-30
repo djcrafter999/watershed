@@ -1,0 +1,277 @@
+{
+  "image": "items.png",
+  "frameWidth": 32,
+  "frameHeight": 32,
+  "animations": {
+    "idle": {
+      "frames": [
+        0
+      ],
+      "ms": 1000
+    },
+    "coin": {
+      "frames": [
+        0
+      ],
+      "ms": 1000
+    },
+    "spade": {
+      "frames": [
+        1
+      ],
+      "ms": 1000
+    },
+    "ditching_spade": {
+      "frames": [
+        2
+      ],
+      "ms": 1000
+    },
+    "hand_barrow": {
+      "frames": [
+        3
+      ],
+      "ms": 1000
+    },
+    "wheelbarrow": {
+      "frames": [
+        4
+      ],
+      "ms": 1000
+    },
+    "earth": {
+      "frames": [
+        5
+      ],
+      "ms": 1000
+    },
+    "survey_staff": {
+      "frames": [
+        6
+      ],
+      "ms": 1000
+    },
+    "turf": {
+      "frames": [
+        7
+      ],
+      "ms": 1000
+    },
+    "stone": {
+      "frames": [
+        8
+      ],
+      "ms": 1000
+    },
+    "barley_seed": {
+      "frames": [
+        9
+      ],
+      "ms": 1000
+    },
+    "oat_seed": {
+      "frames": [
+        10
+      ],
+      "ms": 1000
+    },
+    "rice_seed": {
+      "frames": [
+        11
+      ],
+      "ms": 1000
+    },
+    "turnip_seed": {
+      "frames": [
+        12
+      ],
+      "ms": 1000
+    },
+    "flax_seed": {
+      "frames": [
+        13
+      ],
+      "ms": 1000
+    },
+    "hop_sets": {
+      "frames": [
+        14
+      ],
+      "ms": 1000
+    },
+    "cress_slips": {
+      "frames": [
+        15
+      ],
+      "ms": 1000
+    },
+    "osier_setts": {
+      "frames": [
+        16
+      ],
+      "ms": 1000
+    },
+    "barley": {
+      "frames": [
+        17
+      ],
+      "ms": 1000
+    },
+    "oats": {
+      "frames": [
+        18
+      ],
+      "ms": 1000
+    },
+    "rice": {
+      "frames": [
+        19
+      ],
+      "ms": 1000
+    },
+    "flax": {
+      "frames": [
+        20
+      ],
+      "ms": 1000
+    },
+    "turnip": {
+      "frames": [
+        21
+      ],
+      "ms": 1000
+    },
+    "hops": {
+      "frames": [
+        22
+      ],
+      "ms": 1000
+    },
+    "watercress": {
+      "frames": [
+        23
+      ],
+      "ms": 1000
+    },
+    "withies": {
+      "frames": [
+        24
+      ],
+      "ms": 1000
+    },
+    "plank": {
+      "frames": [
+        25
+      ],
+      "ms": 1000
+    },
+    "weir_boards": {
+      "frames": [
+        26
+      ],
+      "ms": 1000
+    },
+    "nails": {
+      "frames": [
+        27
+      ],
+      "ms": 1000
+    },
+    "sluice_kit": {
+      "frames": [
+        28
+      ],
+      "ms": 1000
+    },
+    "wheel_kit": {
+      "frames": [
+        29
+      ],
+      "ms": 1000
+    },
+    "stew_stake": {
+      "frames": [
+        30
+      ],
+      "ms": 1000
+    },
+    "eel_trap": {
+      "frames": [
+        31
+      ],
+      "ms": 1000
+    },
+    "staff_gauge": {
+      "frames": [
+        32
+      ],
+      "ms": 1000
+    },
+    "flour": {
+      "frames": [
+        33
+      ],
+      "ms": 1000
+    },
+    "oatmeal": {
+      "frames": [
+        34
+      ],
+      "ms": 1000
+    },
+    "hulled_rice": {
+      "frames": [
+        35
+      ],
+      "ms": 1000
+    },
+    "linen": {
+      "frames": [
+        36
+      ],
+      "ms": 1000
+    },
+    "millstones": {
+      "frames": [
+        37
+      ],
+      "ms": 1000
+    },
+    "fulling_stocks": {
+      "frames": [
+        38
+      ],
+      "ms": 1000
+    },
+    "rice_huller": {
+      "frames": [
+        39
+      ],
+      "ms": 1000
+    },
+    "fish_net": {
+      "frames": [
+        40
+      ],
+      "ms": 1000
+    },
+    "carp_fry": {
+      "frames": [
+        41
+      ],
+      "ms": 1000
+    },
+    "carp": {
+      "frames": [
+        42
+      ],
+      "ms": 1000
+    },
+    "eel": {
+      "frames": [
+        43
+      ],
+      "ms": 1000
+    }
+  }
+}

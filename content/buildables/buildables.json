@@ -1,0 +1,418 @@
+[
+  {
+    "id": "build_gravel_path",
+    "name": "Gravel path",
+    "tile": {
+      "tileset": "watershed:hamlet",
+      "index": 24,
+      "layer": "ground"
+    },
+    "cost": [
+      {
+        "item": "watershed:stone",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": "build_plank_walk",
+    "name": "Plank walk",
+    "tile": {
+      "tileset": "watershed:hamlet",
+      "index": 14,
+      "layer": "ground"
+    },
+    "cost": [
+      {
+        "item": "watershed:plank",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": "build_cobble_yard",
+    "name": "Cobbled yard",
+    "tile": {
+      "tileset": "watershed:hamlet",
+      "index": 1,
+      "layer": "ground"
+    },
+    "cost": [
+      {
+        "item": "watershed:stone",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "build_flag_floor",
+    "name": "Flag floor",
+    "tile": {
+      "tileset": "watershed:hamlet",
+      "index": 15,
+      "layer": "ground"
+    },
+    "cost": [
+      {
+        "item": "watershed:stone",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "build_wattle_fence",
+    "name": "Wattle fence",
+    "object": {
+      "sprite": "watershed:props",
+      "animation": "wattle_fence",
+      "blocks": true
+    },
+    "cost": [
+      {
+        "item": "watershed:withies",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "build_post_rail",
+    "name": "Post and rail",
+    "object": {
+      "sprite": "watershed:props",
+      "animation": "post_rail",
+      "blocks": true
+    },
+    "cost": [
+      {
+        "item": "watershed:plank",
+        "count": 1
+      },
+      {
+        "item": "watershed:nails",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": "build_drystone_wall",
+    "name": "Drystone wall",
+    "tile": {
+      "tileset": "watershed:hamlet",
+      "index": 16,
+      "layer": "ground"
+    },
+    "cost": [
+      {
+        "item": "watershed:stone",
+        "count": 3
+      }
+    ]
+  },
+  {
+    "id": "build_hedge",
+    "name": "Hedge",
+    "object": {
+      "sprite": "watershed:props",
+      "animation": "hedge",
+      "blocks": true
+    },
+    "cost": [
+      {
+        "item": "watershed:withies",
+        "count": 3
+      }
+    ]
+  },
+  {
+    "id": "build_field_gate",
+    "name": "Field gate",
+    "object": {
+      "sprite": "watershed:props",
+      "animation": "field_gate",
+      "blocks": false
+    },
+    "cost": [
+      {
+        "item": "watershed:plank",
+        "count": 2
+      },
+      {
+        "item": "watershed:nails",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "build_tool_shed",
+    "name": "Tool shed",
+    "object": {
+      "sprite": "watershed:props",
+      "animation": "tool_shed",
+      "blocks": true
+    },
+    "cost": [
+      {
+        "item": "watershed:plank",
+        "count": 8
+      },
+      {
+        "item": "watershed:nails",
+        "count": 6
+      }
+    ]
+  },
+  {
+    "id": "build_seed_bin",
+    "name": "Seed bin",
+    "object": {
+      "sprite": "watershed:props",
+      "animation": "seed_bin",
+      "blocks": true
+    },
+    "cost": [
+      {
+        "item": "watershed:plank",
+        "count": 4
+      },
+      {
+        "item": "watershed:nails",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "build_scarecrow",
+    "name": "Scarecrow",
+    "object": {
+      "sprite": "watershed:props",
+      "animation": "scarecrow",
+      "blocks": true
+    },
+    "cost": [
+      {
+        "item": "watershed:withies",
+        "count": 2
+      },
+      {
+        "item": "watershed:plank",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": "build_hop_poles",
+    "name": "Hop poles",
+    "object": {
+      "sprite": "watershed:props",
+      "animation": "hop_poles",
+      "blocks": true
+    },
+    "cost": [
+      {
+        "item": "watershed:withies",
+        "count": 3
+      }
+    ]
+  },
+  {
+    "id": "build_bench",
+    "name": "Bench",
+    "object": {
+      "sprite": "watershed:props",
+      "animation": "bench",
+      "blocks": true
+    },
+    "cost": [
+      {
+        "item": "watershed:plank",
+        "count": 2
+      },
+      {
+        "item": "watershed:nails",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": "build_table",
+    "name": "Table",
+    "object": {
+      "sprite": "watershed:props",
+      "animation": "table",
+      "blocks": true
+    },
+    "cost": [
+      {
+        "item": "watershed:plank",
+        "count": 3
+      },
+      {
+        "item": "watershed:nails",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "build_well_head",
+    "name": "Well head",
+    "object": {
+      "sprite": "watershed:props",
+      "animation": "well_head",
+      "blocks": true
+    },
+    "cost": [
+      {
+        "item": "watershed:stone",
+        "count": 6
+      },
+      {
+        "item": "watershed:plank",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "build_hay_rick",
+    "name": "Hay rick",
+    "object": {
+      "sprite": "watershed:props",
+      "animation": "hay_rick",
+      "blocks": true
+    },
+    "cost": [
+      {
+        "item": "watershed:withies",
+        "count": 4
+      }
+    ]
+  },
+  {
+    "id": "build_bee_skep",
+    "name": "Bee skep",
+    "object": {
+      "sprite": "watershed:props",
+      "animation": "bee_skep",
+      "blocks": true
+    },
+    "cost": [
+      {
+        "item": "watershed:withies",
+        "count": 4
+      }
+    ]
+  },
+  {
+    "id": "build_drying_rack",
+    "name": "Drying rack",
+    "object": {
+      "sprite": "watershed:props",
+      "animation": "drying_rack",
+      "blocks": true
+    },
+    "cost": [
+      {
+        "item": "watershed:plank",
+        "count": 3
+      },
+      {
+        "item": "watershed:withies",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "build_hand_cart",
+    "name": "Hand cart",
+    "object": {
+      "sprite": "watershed:props",
+      "animation": "hand_cart",
+      "blocks": true
+    },
+    "cost": [
+      {
+        "item": "watershed:plank",
+        "count": 6
+      },
+      {
+        "item": "watershed:nails",
+        "count": 4
+      }
+    ]
+  },
+  {
+    "id": "build_way_post",
+    "name": "Way post",
+    "object": {
+      "sprite": "watershed:props",
+      "animation": "way_post",
+      "blocks": true
+    },
+    "cost": [
+      {
+        "item": "watershed:plank",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": "build_boundary_stone",
+    "name": "Boundary stone",
+    "object": {
+      "sprite": "watershed:props",
+      "animation": "boundary_stone",
+      "blocks": true
+    },
+    "cost": [
+      {
+        "item": "watershed:stone",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "build_mill_house",
+    "name": "Mill house",
+    "object": {
+      "sprite": "watershed:props",
+      "animation": "mill_house",
+      "blocks": true
+    },
+    "cost": [
+      {
+        "item": "watershed:plank",
+        "count": 12
+      },
+      {
+        "item": "watershed:nails",
+        "count": 8
+      },
+      {
+        "item": "watershed:stone",
+        "count": 6
+      }
+    ]
+  },
+  {
+    "id": "build_granary",
+    "name": "Granary",
+    "object": {
+      "sprite": "watershed:props",
+      "animation": "granary",
+      "blocks": true
+    },
+    "cost": [
+      {
+        "item": "watershed:plank",
+        "count": 10
+      },
+      {
+        "item": "watershed:nails",
+        "count": 6
+      },
+      {
+        "item": "watershed:stone",
+        "count": 4
+      }
+    ]
+  }
+]

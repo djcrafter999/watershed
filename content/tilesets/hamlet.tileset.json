@@ -1,0 +1,61 @@
+{
+  "image": "hamlet.png",
+  "columns": 25,
+  "count": 25,
+  "tiles": {
+    "2": {
+      "blocksMove": true
+    },
+    "3": {
+      "blocksMove": true
+    },
+    "4": {
+      "blocksMove": true
+    },
+    "5": {
+      "blocksMove": true
+    },
+    "6": {
+      "blocksMove": true
+    },
+    "7": {
+      "blocksMove": true
+    },
+    "8": {
+      "blocksMove": true
+    },
+    "9": {
+      "blocksMove": true
+    },
+    "10": {
+      "blocksMove": true
+    },
+    "11": {
+      "blocksMove": true
+    },
+    "12": {
+      "blocksMove": true
+    },
+    "16": {
+      "blocksMove": true
+    },
+    "18": {
+      "blocksMove": true
+    },
+    "19": {
+      "blocksMove": true
+    },
+    "20": {
+      "blocksMove": true
+    },
+    "21": {
+      "blocksMove": true
+    },
+    "22": {
+      "blocksMove": true
+    },
+    "23": {
+      "blocksMove": true
+    }
+  }
+}

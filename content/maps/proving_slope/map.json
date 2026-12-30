@@ -1,0 +1,20 @@
+{
+  "width": 128,
+  "height": 128,
+  "floors": [0],
+  "tilesets": ["watershed:meadow"],
+  "layers": [
+    {
+      "id": "ground",
+      "pass": "ground"
+    }
+  ],
+  "persistence": {
+    "entities": true,
+    "tiles": true
+  },
+  "properties": {
+    "heightmap": "watershed:proving_slope",
+    "weather": "clear"
+  }
+}

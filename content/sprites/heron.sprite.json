@@ -1,0 +1,96 @@
+{
+  "image": "heron.png",
+  "frameWidth": 32,
+  "frameHeight": 32,
+  "animations": {
+    "idle": {
+      "frames": [
+        0
+      ],
+      "ms": 1000
+    },
+    "stand": {
+      "frames": [
+        0
+      ],
+      "ms": 1000
+    },
+    "step": {
+      "frames": [
+        1
+      ],
+      "ms": 1000
+    },
+    "stand_west": {
+      "frames": [
+        2
+      ],
+      "ms": 1000
+    },
+    "step_west": {
+      "frames": [
+        3
+      ],
+      "ms": 1000
+    },
+    "walk": {
+      "frames": [
+        0,
+        1
+      ],
+      "ms": 350
+    },
+    "idle_south": {
+      "frames": [
+        0
+      ],
+      "ms": 1000
+    },
+    "walk_south": {
+      "frames": [
+        0,
+        1
+      ],
+      "ms": 350
+    },
+    "idle_east": {
+      "frames": [
+        0
+      ],
+      "ms": 1000
+    },
+    "walk_east": {
+      "frames": [
+        0,
+        1
+      ],
+      "ms": 350
+    },
+    "idle_north": {
+      "frames": [
+        2
+      ],
+      "ms": 1000
+    },
+    "walk_north": {
+      "frames": [
+        2,
+        3
+      ],
+      "ms": 350
+    },
+    "idle_west": {
+      "frames": [
+        2
+      ],
+      "ms": 1000
+    },
+    "walk_west": {
+      "frames": [
+        2,
+        3
+      ],
+      "ms": 350
+    }
+  }
+}

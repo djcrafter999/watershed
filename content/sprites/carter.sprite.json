@@ -1,0 +1,117 @@
+{
+  "image": "carter.png",
+  "frameWidth": 32,
+  "frameHeight": 48,
+  "animations": {
+    "idle": {
+      "frames": [
+        0
+      ],
+      "ms": 1000
+    },
+    "walk": {
+      "frames": [
+        1,
+        0,
+        3,
+        2
+      ],
+      "ms": 110
+    },
+    "dig": {
+      "frames": [
+        4,
+        5
+      ],
+      "ms": 300
+    },
+    "idle_south": {
+      "frames": [
+        0
+      ],
+      "ms": 1000
+    },
+    "walk_south": {
+      "frames": [
+        1,
+        0,
+        3,
+        2
+      ],
+      "ms": 110
+    },
+    "dig_south": {
+      "frames": [
+        4,
+        5
+      ],
+      "ms": 300
+    },
+    "idle_west": {
+      "frames": [
+        6
+      ],
+      "ms": 1000
+    },
+    "walk_west": {
+      "frames": [
+        7,
+        6,
+        9,
+        8
+      ],
+      "ms": 110
+    },
+    "dig_west": {
+      "frames": [
+        10,
+        11
+      ],
+      "ms": 300
+    },
+    "idle_east": {
+      "frames": [
+        12
+      ],
+      "ms": 1000
+    },
+    "walk_east": {
+      "frames": [
+        13,
+        12,
+        15,
+        14
+      ],
+      "ms": 110
+    },
+    "dig_east": {
+      "frames": [
+        16,
+        17
+      ],
+      "ms": 300
+    },
+    "idle_north": {
+      "frames": [
+        18
+      ],
+      "ms": 1000
+    },
+    "walk_north": {
+      "frames": [
+        19,
+        18,
+        21,
+        20
+      ],
+      "ms": 110
+    },
+    "dig_north": {
+      "frames": [
+        22,
+        23
+      ],
+      "ms": 300
+    }
+  }
+}

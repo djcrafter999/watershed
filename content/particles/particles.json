@@ -1,0 +1,149 @@
+[
+  {
+    "id": "fx_weir_spill",
+    "rate": 22,
+    "lifetimeMs": 700,
+    "speed": 0.9,
+    "direction": 180,
+    "spread": 120,
+    "gravity": 1.5,
+    "size": [
+      0.1,
+      0.05
+    ],
+    "colors": [
+      "#ffffff",
+      "#d8f0fb",
+      "#8ecbe8"
+    ],
+    "alpha": [
+      0.95,
+      0.1
+    ],
+    "offset": {
+      "x": 0,
+      "y": 0.35
+    },
+    "area": {
+      "w": 0.7,
+      "h": 0.1
+    }
+  },
+  {
+    "id": "fx_wheel_splash",
+    "rate": 16,
+    "lifetimeMs": 650,
+    "speed": 1.7,
+    "direction": 0,
+    "spread": 130,
+    "gravity": 5,
+    "size": [
+      0.1,
+      0.05
+    ],
+    "colors": [
+      "#ffffff",
+      "#d8f0fb",
+      "#8ecbe8"
+    ],
+    "alpha": [
+      0.95,
+      0.2
+    ],
+    "offset": {
+      "x": 0,
+      "y": 0.3
+    },
+    "area": {
+      "w": 0.6,
+      "h": 0.1
+    }
+  },
+  {
+    "id": "fx_sluice_rush",
+    "rate": 0,
+    "burst": 30,
+    "lifetimeMs": 1300,
+    "lifetimeSpread": 0.5,
+    "speed": 1.8,
+    "speedSpread": 0.7,
+    "direction": 180,
+    "spread": 200,
+    "gravity": 0.6,
+    "size": [
+      0.16,
+      0.06
+    ],
+    "colors": [
+      "#ffffff",
+      "#d8f0fb",
+      "#8ecbe8"
+    ],
+    "alpha": [
+      1,
+      0
+    ],
+    "offset": {
+      "x": 0,
+      "y": 0.2
+    },
+    "area": {
+      "w": 0.7,
+      "h": 0.2
+    }
+  },
+  {
+    "id": "fx_spade_clods",
+    "rate": 0,
+    "burst": 14,
+    "lifetimeMs": 550,
+    "speed": 1.9,
+    "direction": 0,
+    "spread": 140,
+    "gravity": 7,
+    "size": [
+      0.13,
+      0.08
+    ],
+    "colors": [
+      "#8a6040",
+      "#5a3a20"
+    ],
+    "alpha": [
+      1,
+      0.6
+    ],
+    "area": {
+      "w": 0.5,
+      "h": 0.3
+    }
+  },
+  {
+    "id": "fx_bank_breach",
+    "rate": 0,
+    "burst": 50,
+    "lifetimeMs": 1000,
+    "lifetimeSpread": 0.5,
+    "speed": 2.2,
+    "direction": 0,
+    "spread": 220,
+    "gravity": 5,
+    "size": [
+      0.16,
+      0.07
+    ],
+    "colors": [
+      "#b98a50",
+      "#7a5233",
+      "#d8f0fb"
+    ],
+    "alpha": [
+      1,
+      0.2
+    ],
+    "area": {
+      "w": 0.8,
+      "h": 0.5
+    }
+  }
+]

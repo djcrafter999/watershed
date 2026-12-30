@@ -1,0 +1,397 @@
+[
+  {
+    "id": "seedwife_seed",
+    "name": "Idony Marle's stall",
+    "stock": [
+      {
+        "item": "watershed:barley_seed"
+      },
+      {
+        "item": "watershed:oat_seed"
+      },
+      {
+        "item": "watershed:turnip_seed"
+      }
+    ],
+    "buys": {
+      "items": [
+        "watershed:barley",
+        "watershed:oats",
+        "watershed:turnip",
+        "watershed:flax",
+        "watershed:hops",
+        "watershed:watercress",
+        "watershed:rice",
+        "watershed:withies"
+      ]
+    },
+    "sellRate": 1
+  },
+  {
+    "id": "seedwife_seed_01",
+    "name": "Idony Marle's stall",
+    "stock": [
+      {
+        "item": "watershed:barley_seed"
+      },
+      {
+        "item": "watershed:oat_seed"
+      },
+      {
+        "item": "watershed:turnip_seed"
+      },
+      {
+        "item": "watershed:flax_seed"
+      }
+    ],
+    "buys": {
+      "items": [
+        "watershed:barley",
+        "watershed:oats",
+        "watershed:turnip",
+        "watershed:flax",
+        "watershed:hops",
+        "watershed:watercress",
+        "watershed:rice",
+        "watershed:withies"
+      ]
+    },
+    "sellRate": 1
+  },
+  {
+    "id": "seedwife_seed_02",
+    "name": "Idony Marle's stall",
+    "stock": [
+      {
+        "item": "watershed:barley_seed"
+      },
+      {
+        "item": "watershed:oat_seed"
+      },
+      {
+        "item": "watershed:turnip_seed"
+      },
+      {
+        "item": "watershed:flax_seed"
+      },
+      {
+        "item": "watershed:hop_sets"
+      }
+    ],
+    "buys": {
+      "items": [
+        "watershed:barley",
+        "watershed:oats",
+        "watershed:turnip",
+        "watershed:flax",
+        "watershed:hops",
+        "watershed:watercress",
+        "watershed:rice",
+        "watershed:withies"
+      ]
+    },
+    "sellRate": 1
+  },
+  {
+    "id": "seedwife_seed_10",
+    "name": "Idony Marle's stall",
+    "stock": [
+      {
+        "item": "watershed:barley_seed"
+      },
+      {
+        "item": "watershed:oat_seed"
+      },
+      {
+        "item": "watershed:turnip_seed"
+      },
+      {
+        "item": "watershed:osier_setts"
+      }
+    ],
+    "buys": {
+      "items": [
+        "watershed:barley",
+        "watershed:oats",
+        "watershed:turnip",
+        "watershed:flax",
+        "watershed:hops",
+        "watershed:watercress",
+        "watershed:rice",
+        "watershed:withies"
+      ]
+    },
+    "sellRate": 1
+  },
+  {
+    "id": "seedwife_seed_11",
+    "name": "Idony Marle's stall",
+    "stock": [
+      {
+        "item": "watershed:barley_seed"
+      },
+      {
+        "item": "watershed:oat_seed"
+      },
+      {
+        "item": "watershed:turnip_seed"
+      },
+      {
+        "item": "watershed:osier_setts"
+      },
+      {
+        "item": "watershed:flax_seed"
+      }
+    ],
+    "buys": {
+      "items": [
+        "watershed:barley",
+        "watershed:oats",
+        "watershed:turnip",
+        "watershed:flax",
+        "watershed:hops",
+        "watershed:watercress",
+        "watershed:rice",
+        "watershed:withies"
+      ]
+    },
+    "sellRate": 1
+  },
+  {
+    "id": "seedwife_seed_12",
+    "name": "Idony Marle's stall",
+    "stock": [
+      {
+        "item": "watershed:barley_seed"
+      },
+      {
+        "item": "watershed:oat_seed"
+      },
+      {
+        "item": "watershed:turnip_seed"
+      },
+      {
+        "item": "watershed:osier_setts"
+      },
+      {
+        "item": "watershed:flax_seed"
+      },
+      {
+        "item": "watershed:hop_sets"
+      }
+    ],
+    "buys": {
+      "items": [
+        "watershed:barley",
+        "watershed:oats",
+        "watershed:turnip",
+        "watershed:flax",
+        "watershed:hops",
+        "watershed:watercress",
+        "watershed:rice",
+        "watershed:withies"
+      ]
+    },
+    "sellRate": 1
+  },
+  {
+    "id": "seedwife_seed_20",
+    "name": "Idony Marle's stall",
+    "stock": [
+      {
+        "item": "watershed:barley_seed"
+      },
+      {
+        "item": "watershed:oat_seed"
+      },
+      {
+        "item": "watershed:turnip_seed"
+      },
+      {
+        "item": "watershed:osier_setts"
+      },
+      {
+        "item": "watershed:cress_slips"
+      },
+      {
+        "item": "watershed:rice_seed"
+      }
+    ],
+    "buys": {
+      "items": [
+        "watershed:barley",
+        "watershed:oats",
+        "watershed:turnip",
+        "watershed:flax",
+        "watershed:hops",
+        "watershed:watercress",
+        "watershed:rice",
+        "watershed:withies"
+      ]
+    },
+    "sellRate": 1
+  },
+  {
+    "id": "seedwife_seed_21",
+    "name": "Idony Marle's stall",
+    "stock": [
+      {
+        "item": "watershed:barley_seed"
+      },
+      {
+        "item": "watershed:oat_seed"
+      },
+      {
+        "item": "watershed:turnip_seed"
+      },
+      {
+        "item": "watershed:osier_setts"
+      },
+      {
+        "item": "watershed:flax_seed"
+      },
+      {
+        "item": "watershed:cress_slips"
+      },
+      {
+        "item": "watershed:rice_seed"
+      }
+    ],
+    "buys": {
+      "items": [
+        "watershed:barley",
+        "watershed:oats",
+        "watershed:turnip",
+        "watershed:flax",
+        "watershed:hops",
+        "watershed:watercress",
+        "watershed:rice",
+        "watershed:withies"
+      ]
+    },
+    "sellRate": 1
+  },
+  {
+    "id": "seedwife_seed_22",
+    "name": "Idony Marle's stall",
+    "stock": [
+      {
+        "item": "watershed:barley_seed"
+      },
+      {
+        "item": "watershed:oat_seed"
+      },
+      {
+        "item": "watershed:turnip_seed"
+      },
+      {
+        "item": "watershed:osier_setts"
+      },
+      {
+        "item": "watershed:flax_seed"
+      },
+      {
+        "item": "watershed:hop_sets"
+      },
+      {
+        "item": "watershed:cress_slips"
+      },
+      {
+        "item": "watershed:rice_seed"
+      }
+    ],
+    "buys": {
+      "items": [
+        "watershed:barley",
+        "watershed:oats",
+        "watershed:turnip",
+        "watershed:flax",
+        "watershed:hops",
+        "watershed:watercress",
+        "watershed:rice",
+        "watershed:withies"
+      ]
+    },
+    "sellRate": 1
+  },
+  {
+    "id": "carter_yard",
+    "name": "Wat Pellow's yard",
+    "stock": [
+      {
+        "item": "watershed:spade"
+      },
+      {
+        "item": "watershed:ditching_spade"
+      },
+      {
+        "item": "watershed:hand_barrow"
+      },
+      {
+        "item": "watershed:wheelbarrow"
+      },
+      {
+        "item": "watershed:survey_staff"
+      },
+      {
+        "item": "watershed:turf"
+      },
+      {
+        "item": "watershed:plank"
+      },
+      {
+        "item": "watershed:nails"
+      },
+      {
+        "item": "watershed:fish_net"
+      },
+      {
+        "item": "watershed:carp_fry"
+      }
+    ],
+    "buys": {
+      "items": [
+        "watershed:stone",
+        "watershed:flour",
+        "watershed:oatmeal",
+        "watershed:linen",
+        "watershed:hulled_rice",
+        "watershed:carp",
+        "watershed:eel"
+      ]
+    }
+  },
+  {
+    "id": "miller_works",
+    "name": "Barnaby Quern's works",
+    "stock": [
+      {
+        "item": "watershed:sluice_kit"
+      },
+      {
+        "item": "watershed:weir_boards"
+      },
+      {
+        "item": "watershed:wheel_kit"
+      },
+      {
+        "item": "watershed:stew_stake"
+      },
+      {
+        "item": "watershed:eel_trap"
+      },
+      {
+        "item": "watershed:staff_gauge"
+      },
+      {
+        "item": "watershed:millstones"
+      },
+      {
+        "item": "watershed:fulling_stocks"
+      },
+      {
+        "item": "watershed:rice_huller"
+      }
+    ]
+  }
+]

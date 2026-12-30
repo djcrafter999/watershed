@@ -1,0 +1,127 @@
+{
+  "image": "props.png",
+  "frameWidth": 32,
+  "frameHeight": 32,
+  "animations": {
+    "idle": {
+      "frames": [
+        0
+      ],
+      "ms": 1000
+    },
+    "wattle_fence": {
+      "frames": [
+        0
+      ],
+      "ms": 1000
+    },
+    "post_rail": {
+      "frames": [
+        1
+      ],
+      "ms": 1000
+    },
+    "hedge": {
+      "frames": [
+        2
+      ],
+      "ms": 1000
+    },
+    "field_gate": {
+      "frames": [
+        3
+      ],
+      "ms": 1000
+    },
+    "tool_shed": {
+      "frames": [
+        4
+      ],
+      "ms": 1000
+    },
+    "seed_bin": {
+      "frames": [
+        5
+      ],
+      "ms": 1000
+    },
+    "scarecrow": {
+      "frames": [
+        6
+      ],
+      "ms": 1000
+    },
+    "hop_poles": {
+      "frames": [
+        7
+      ],
+      "ms": 1000
+    },
+    "bench": {
+      "frames": [
+        8
+      ],
+      "ms": 1000
+    },
+    "table": {
+      "frames": [
+        9
+      ],
+      "ms": 1000
+    },
+    "well_head": {
+      "frames": [
+        10
+      ],
+      "ms": 1000
+    },
+    "hay_rick": {
+      "frames": [
+        11
+      ],
+      "ms": 1000
+    },
+    "bee_skep": {
+      "frames": [
+        12
+      ],
+      "ms": 1000
+    },
+    "drying_rack": {
+      "frames": [
+        13
+      ],
+      "ms": 1000
+    },
+    "hand_cart": {
+      "frames": [
+        14
+      ],
+      "ms": 1000
+    },
+    "way_post": {
+      "frames": [
+        15
+      ],
+      "ms": 1000
+    },
+    "mill_house": {
+      "frames": [
+        16
+      ],
+      "ms": 1000
+    },
+    "granary": {
+      "frames": [
+        17
+      ],
+      "ms": 1000
+    },
+    "boundary_stone": {
+      "frames": [
+        18
+      ],
+      "ms": 1000
+    }
+  }
+}

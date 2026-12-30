@@ -1,0 +1,1000 @@
+[
+  {
+    "id": "miller_main",
+    "npc": "watershed:miller_quern",
+    "start": [
+      {
+        "if": [
+          {
+            "flag": "watershed:met_miller"
+          }
+        ],
+        "to": "hub"
+      },
+      {
+        "to": "first"
+      }
+    ],
+    "nodes": {
+      "first": {
+        "text": "Another tenant. Forty years I've stood at this door and watched you people meet the river. Barnaby Quern. The mill's mine, the water isn't.",
+        "do": [
+          {
+            "setFlag": "watershed:met_miller"
+          }
+        ],
+        "choices": [
+          {
+            "text": "Teach me, then.",
+            "do": [
+              {
+                "run": "lessons:open"
+              }
+            ]
+          },
+          {
+            "text": "What should I know about the valley?",
+            "to": "valley"
+          },
+          {
+            "text": "Who's who here?",
+            "to": "people"
+          },
+          {
+            "text": "Good day."
+          }
+        ]
+      },
+      "hub": {
+        "text": "Still dry, are you? What is it?",
+        "choices": [
+          {
+            "text": "About the lessons.",
+            "do": [
+              {
+                "run": "lessons:open"
+              }
+            ]
+          },
+          {
+            "text": "Sell me something to hold water with.",
+            "if": [
+              {
+                "flag": "watershed:lessons_done",
+                "min": 5
+              }
+            ],
+            "do": [
+              {
+                "openShop": "watershed:miller_works"
+              }
+            ]
+          },
+          {
+            "text": "Show me the board.",
+            "do": [
+              {
+                "run": "board:read"
+              }
+            ]
+          },
+          {
+            "text": "You've an opinion, I expect.",
+            "do": [
+              {
+                "run": "board:opinion"
+              }
+            ]
+          },
+          {
+            "text": "Tell me about the valley.",
+            "to": "valley"
+          },
+          {
+            "text": "Who's who here?",
+            "to": "people"
+          },
+          {
+            "text": "Good day."
+          }
+        ]
+      },
+      "valley": {
+        "text": "One river, the Wend, west to east. Everyone needs it and it's nobody's. Ask me a part of it.",
+        "choices": [
+          {
+            "text": "What's the manor's rule?",
+            "to": "rule"
+          },
+          {
+            "text": "What are the becks?",
+            "to": "becks"
+          },
+          {
+            "text": "What about the Flats?",
+            "to": "flats"
+          },
+          {
+            "text": "Something else.",
+            "to": "hub"
+          }
+        ]
+      },
+      "rule": {
+        "text": "The bed of the Wend is the manor's water, and nobody stops it. You'll not get a spade in it. The becks are another matter, and so are the arguments.",
+        "choices": [
+          {
+            "text": "And the becks?",
+            "to": "becks"
+          },
+          {
+            "text": "Something else.",
+            "to": "hub"
+          }
+        ]
+      },
+      "becks": {
+        "text": "Five. Cold Beck, Alder Beck, Nan's Beck, Stony Beck and Lady Beck, down off the hills. They run fat in the rain and thin in a dry wind. Dam one with bare earth and a downpour may have it off you.",
+        "choices": [
+          {
+            "text": "And the Flats?",
+            "to": "flats"
+          },
+          {
+            "text": "Something else.",
+            "to": "hub"
+          }
+        ]
+      },
+      "flats": {
+        "text": "Best soil in the valley, and the first to go under. The Crofts up the hill stay dry till somebody walks water round to them. Suit yourself which you complain about.",
+        "choices": [
+          {
+            "text": "Something else.",
+            "to": "hub"
+          }
+        ]
+      },
+      "people": {
+        "text": "Idony Marle has the stall just west: seed, and she'll buy what you grow. Wat Pellow's in the yard to the east, with tools and planks and a grievance about the road.",
+        "choices": [
+          {
+            "text": "Something else.",
+            "to": "hub"
+          },
+          {
+            "text": "Good day."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "miller_lessons",
+    "speaker": "Barnaby Quern",
+    "start": [
+      {
+        "if": [
+          {
+            "quest": "watershed:lesson_level",
+            "is": "ready"
+          }
+        ],
+        "to": "level_done"
+      },
+      {
+        "if": [
+          {
+            "quest": "watershed:lesson_level",
+            "is": "active"
+          }
+        ],
+        "to": "level_wait"
+      },
+      {
+        "if": [
+          {
+            "canStart": "watershed:lesson_level"
+          }
+        ],
+        "to": "level_offer"
+      },
+      {
+        "if": [
+          {
+            "quest": "watershed:lesson_bank",
+            "is": "ready"
+          }
+        ],
+        "to": "bank_done"
+      },
+      {
+        "if": [
+          {
+            "quest": "watershed:lesson_bank",
+            "is": "active"
+          }
+        ],
+        "to": "bank_wait"
+      },
+      {
+        "if": [
+          {
+            "canStart": "watershed:lesson_bank"
+          }
+        ],
+        "to": "bank_offer"
+      },
+      {
+        "if": [
+          {
+            "quest": "watershed:lesson_wet_dry",
+            "is": "ready"
+          }
+        ],
+        "to": "wet_dry_done"
+      },
+      {
+        "if": [
+          {
+            "quest": "watershed:lesson_wet_dry",
+            "is": "active"
+          }
+        ],
+        "to": "wet_dry_wait"
+      },
+      {
+        "if": [
+          {
+            "canStart": "watershed:lesson_wet_dry"
+          }
+        ],
+        "to": "wet_dry_offer"
+      },
+      {
+        "if": [
+          {
+            "quest": "watershed:lesson_gate",
+            "is": "ready"
+          }
+        ],
+        "to": "gate_done"
+      },
+      {
+        "if": [
+          {
+            "quest": "watershed:lesson_gate",
+            "is": "active"
+          }
+        ],
+        "to": "gate_wait"
+      },
+      {
+        "if": [
+          {
+            "canStart": "watershed:lesson_gate"
+          }
+        ],
+        "to": "gate_offer"
+      },
+      {
+        "if": [
+          {
+            "quest": "watershed:lesson_neighbour",
+            "is": "ready"
+          }
+        ],
+        "to": "neighbour_done"
+      },
+      {
+        "if": [
+          {
+            "quest": "watershed:lesson_neighbour",
+            "is": "active"
+          }
+        ],
+        "to": "neighbour_wait"
+      },
+      {
+        "if": [
+          {
+            "canStart": "watershed:lesson_neighbour"
+          }
+        ],
+        "to": "neighbour_offer"
+      },
+      {
+        "to": "none"
+      }
+    ],
+    "nodes": {
+      "level_offer": {
+        "text": "Water goes down, and where it can't go down it waits. South of here is the Lesson Ground: a brook, and beside it a hollow with posts round it. Join the two with a ditch. You'll forget you've to put the earth somewhere.",
+        "choices": [
+          {
+            "text": "Give me the spade.",
+            "do": [
+              {
+                "startQuest": "watershed:lesson_level"
+              },
+              {
+                "run": "lessons:spade"
+              },
+              {
+                "run": "lessons:fresh"
+              }
+            ],
+            "to": "level_go"
+          },
+          {
+            "text": "Not now."
+          }
+        ]
+      },
+      "level_go": {
+        "text": "One spit deep, three tiles, straight to the hollow. Down the path. Mind the brook, it's wet.",
+        "choices": [
+          {
+            "text": "Off I go."
+          }
+        ]
+      },
+      "level_wait": {
+        "text": "Hollow's still dry, then. One spit deep the whole way, or it stops where you stopped.",
+        "choices": [
+          {
+            "text": "I have no spade.",
+            "if": [
+              {
+                "item": "watershed:spade",
+                "not": true
+              },
+              {
+                "item": "watershed:ditching_spade",
+                "not": true
+              }
+            ],
+            "do": [
+              {
+                "run": "lessons:spade"
+              }
+            ]
+          },
+          {
+            "text": "I'll get on."
+          }
+        ]
+      },
+      "level_done": {
+        "text": "Hm. It went down. Told you.",
+        "choices": [
+          {
+            "text": "What next?",
+            "do": [
+              {
+                "completeQuest": "watershed:lesson_level"
+              }
+            ],
+            "to": "bank_offer"
+          }
+        ]
+      },
+      "bank_offer": {
+        "text": "Now stop it. Hold that brook up till it stands deep on the tile with the posts. A bank across it, and a bit on each side, for it'll go round you. It always goes round you.",
+        "choices": [
+          {
+            "text": "Give me the barrow.",
+            "do": [
+              {
+                "startQuest": "watershed:lesson_bank"
+              },
+              {
+                "run": "lessons:barrow"
+              },
+              {
+                "run": "lessons:fresh"
+              }
+            ],
+            "to": "bank_go"
+          },
+          {
+            "text": "Later."
+          }
+        ]
+      },
+      "bank_go": {
+        "text": "Two high across the brook, on the mill side of the posts. One high on either bank. Six earth in all, and that's one barrow. Dig it from somewhere you'll not miss.",
+        "choices": [
+          {
+            "text": "Off I go."
+          }
+        ]
+      },
+      "bank_wait": {
+        "text": "It's round the side, isn't it. Two across the brook, one on each bank by the posts and one tile up. Then leave it be.",
+        "choices": [
+          {
+            "text": "I have no spade.",
+            "if": [
+              {
+                "item": "watershed:spade",
+                "not": true
+              },
+              {
+                "item": "watershed:ditching_spade",
+                "not": true
+              }
+            ],
+            "do": [
+              {
+                "run": "lessons:spade"
+              }
+            ]
+          },
+          {
+            "text": "I have no barrow.",
+            "if": [
+              {
+                "item": "watershed:hand_barrow",
+                "not": true
+              },
+              {
+                "item": "watershed:wheelbarrow",
+                "not": true
+              }
+            ],
+            "do": [
+              {
+                "run": "lessons:barrow"
+              }
+            ]
+          },
+          {
+            "text": "I'll get on."
+          }
+        ]
+      },
+      "bank_done": {
+        "text": "Held. Hm. Till it rains. Take some osier setts, they'll grip a bank you've not turfed.",
+        "choices": [
+          {
+            "text": "What next?",
+            "do": [
+              {
+                "completeQuest": "watershed:lesson_bank"
+              }
+            ],
+            "to": "wet_dry_offer"
+          }
+        ]
+      },
+      "wet_dry_offer": {
+        "text": "You may dig the common land now, and take a tenancy. Find a plot nobody holds and claim it. Then see Idony, and get four crops in where they like it. Two sorts. You'll put the barley in the wet.",
+        "choices": [
+          {
+            "text": "I'll find some land.",
+            "do": [
+              {
+                "startQuest": "watershed:lesson_wet_dry"
+              }
+            ]
+          },
+          {
+            "text": "Later."
+          }
+        ]
+      },
+      "wet_dry_wait": {
+        "text": "Land first, then Idony, then four crops of two sorts where they like it. Flats are wet. Crofts are dry. Everybody picks the wrong one.",
+        "choices": [
+          {
+            "text": "I'll get on."
+          }
+        ]
+      },
+      "wet_dry_done": {
+        "text": "All four where they like it. I had a coin on you drowning the barley. Here, it's yours.",
+        "choices": [
+          {
+            "text": "I'll take it.",
+            "do": [
+              {
+                "completeQuest": "watershed:lesson_wet_dry"
+              }
+            ],
+            "to": "gate_offer"
+          }
+        ]
+      },
+      "gate_offer": {
+        "text": "A ditch does what the river does. A gate does what you do. Here's a sluice. Put it where there's water, and tell it which watches to shut. Then keep to it, for somebody below you will.",
+        "choices": [
+          {
+            "text": "Give me the sluice.",
+            "do": [
+              {
+                "startQuest": "watershed:lesson_gate"
+              },
+              {
+                "run": "lessons:sluice"
+              }
+            ],
+            "to": "gate_go"
+          },
+          {
+            "text": "Later."
+          }
+        ]
+      },
+      "gate_go": {
+        "text": "Your ditch or the common, not the river. It keeps its hours with you asleep. That's more than I can say for the last steward.",
+        "choices": [
+          {
+            "text": "Off I go."
+          }
+        ]
+      },
+      "gate_wait": {
+        "text": "In the water, first. Then shut for a watch and open for another. A gate that's always open is a hole.",
+        "choices": [
+          {
+            "text": "I have no sluice.",
+            "if": [
+              {
+                "item": "watershed:sluice_kit",
+                "not": true
+              }
+            ],
+            "do": [
+              {
+                "run": "lessons:sluice"
+              }
+            ]
+          },
+          {
+            "text": "I'll get on."
+          }
+        ]
+      },
+      "gate_done": {
+        "text": "It shut when you said. Hm. Take some cress for running water, and rice for standing water. Idony has more of both, now I've vouched for you.",
+        "choices": [
+          {
+            "text": "What next?",
+            "do": [
+              {
+                "completeQuest": "watershed:lesson_gate"
+              }
+            ],
+            "to": "neighbour_offer"
+          }
+        ]
+      },
+      "neighbour_offer": {
+        "text": "Last one. Everybody here is downstream of somebody. Take this gauge and set it two marks, and it'll tell you what the water did behind your back. Then go and read whose hand did it.",
+        "choices": [
+          {
+            "text": "Give me the gauge.",
+            "do": [
+              {
+                "startQuest": "watershed:lesson_neighbour"
+              },
+              {
+                "run": "lessons:gauge"
+              }
+            ],
+            "to": "neighbour_go"
+          },
+          {
+            "text": "Later."
+          }
+        ]
+      },
+      "neighbour_go": {
+        "text": "Gauge first, high mark and low. Then the survey staff, on ground somebody else has worked. My own leat behind the mill will do, if you've no neighbours yet. Then read my board.",
+        "choices": [
+          {
+            "text": "Off I go."
+          }
+        ]
+      },
+      "neighbour_wait": {
+        "text": "Both marks on the gauge. Then the staff, on somebody's work that isn't yours. Then my board, all of it. Wat sells the staff, eight coin. He'll say it's a bargain.",
+        "choices": [
+          {
+            "text": "I have no gauge.",
+            "if": [
+              {
+                "item": "watershed:staff_gauge",
+                "not": true
+              }
+            ],
+            "do": [
+              {
+                "run": "lessons:gauge"
+              }
+            ]
+          },
+          {
+            "text": "I'll get on."
+          }
+        ]
+      },
+      "neighbour_done": {
+        "text": "So now you know whose it is. That's all I know that can be told. The rest you find out from whoever's upstream. I've kits and mill gear for sale to you now, and I'll give back forty on your first wheel.",
+        "choices": [
+          {
+            "text": "Thank you, miller.",
+            "do": [
+              {
+                "completeQuest": "watershed:lesson_neighbour"
+              }
+            ]
+          }
+        ]
+      },
+      "none": {
+        "text": "That's all I know that can be told. The rest you find out from whoever's upstream.",
+        "choices": [
+          {
+            "text": "Good day."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "miller_board",
+    "speaker": "Barnaby Quern",
+    "start": [
+      {
+        "to": "board"
+      }
+    ],
+    "nodes": {
+      "board": {
+        "text": "There it hangs. Who complains, of whom, and how long they've got. I pin them up, I don't take sides. I've opinions, mind.",
+        "do": [
+          {
+            "run": "board:open"
+          }
+        ],
+        "choices": [
+          {
+            "text": "I'll read it."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "miller_opinions",
+    "speaker": "Barnaby Quern",
+    "start": [
+      {
+        "if": [
+          {
+            "flag": "watershed:notice_against"
+          }
+        ],
+        "to": "noticed"
+      },
+      {
+        "if": [
+          {
+            "flag": "watershed:writ_held"
+          }
+        ],
+        "to": "writ"
+      },
+      {
+        "if": [
+          {
+            "flag": "watershed:tenancy_held",
+            "not": true
+          }
+        ],
+        "to": "landless"
+      },
+      {
+        "if": [
+          {
+            "flag": "watershed:harvest_count",
+            "min": 40
+          }
+        ],
+        "to": "harvests"
+      },
+      {
+        "if": [
+          {
+            "flag": "watershed:mills_built"
+          }
+        ],
+        "to": "milled"
+      },
+      {
+        "if": [
+          {
+            "flag": "watershed:works_owned",
+            "not": true
+          }
+        ],
+        "to": "workless"
+      },
+      {
+        "to": "settled"
+      }
+    ],
+    "nodes": {
+      "noticed": {
+        "text": "Somebody's pinned your name to my board. I'd go and look at their turnips.",
+        "choices": [
+          {
+            "text": "Hm."
+          }
+        ]
+      },
+      "writ": {
+        "text": "You've leave to fill it in. Do it kindly.",
+        "choices": [
+          {
+            "text": "Hm."
+          }
+        ]
+      },
+      "landless": {
+        "text": "Land's going. I'd not dither.",
+        "choices": [
+          {
+            "text": "Hm."
+          }
+        ]
+      },
+      "harvests": {
+        "text": "You've the knack. Hops, then, if you've the patience.",
+        "choices": [
+          {
+            "text": "Hm."
+          }
+        ]
+      },
+      "milled": {
+        "text": "Competition. Hm. Mind your tail-race.",
+        "choices": [
+          {
+            "text": "Hm."
+          }
+        ]
+      },
+      "workless": {
+        "text": "A field without a gate is at the mercy of whoever's above it.",
+        "choices": [
+          {
+            "text": "Hm."
+          }
+        ]
+      },
+      "settled": {
+        "text": "Water finds its level. Tenants seldom do.",
+        "choices": [
+          {
+            "text": "Hm."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "seedwife_main",
+    "npc": "watershed:seedwife_marle",
+    "start": [
+      {
+        "if": [
+          {
+            "flag": "watershed:met_seedwife"
+          }
+        ],
+        "to": "hub"
+      },
+      {
+        "to": "first"
+      }
+    ],
+    "nodes": {
+      "first": {
+        "text": "Idony Marle. I sell seed and I buy what comes of it. Mostly barley comes of it. I live in hope.",
+        "do": [
+          {
+            "setFlag": "watershed:met_seedwife"
+          }
+        ],
+        "choices": [
+          {
+            "text": "Show me the seed.",
+            "do": [
+              {
+                "run": "mill:seeds"
+              }
+            ]
+          },
+          {
+            "text": "What grows where?",
+            "to": "wet"
+          },
+          {
+            "text": "Good day."
+          }
+        ]
+      },
+      "hub": {
+        "text": "Back again, {player}. Seed, or advice? The advice is free and you can tell.",
+        "choices": [
+          {
+            "text": "Show me the seed.",
+            "do": [
+              {
+                "run": "mill:seeds"
+              }
+            ]
+          },
+          {
+            "text": "What grows where?",
+            "to": "wet"
+          },
+          {
+            "text": "Tell me about osier.",
+            "if": [
+              {
+                "flag": "watershed:knows_osier"
+              }
+            ],
+            "to": "osier"
+          },
+          {
+            "text": "Tell me about flax.",
+            "if": [
+              {
+                "flag": "watershed:knows_flax"
+              }
+            ],
+            "to": "flax"
+          },
+          {
+            "text": "Tell me about hops.",
+            "if": [
+              {
+                "flag": "watershed:knows_hops"
+              }
+            ],
+            "to": "hops"
+          },
+          {
+            "text": "Tell me about cress.",
+            "if": [
+              {
+                "flag": "watershed:knows_cress"
+              }
+            ],
+            "to": "cress"
+          },
+          {
+            "text": "Tell me about rice.",
+            "if": [
+              {
+                "flag": "watershed:knows_rice"
+              }
+            ],
+            "to": "rice"
+          },
+          {
+            "text": "Good day."
+          }
+        ]
+      },
+      "wet": {
+        "text": "Barley likes dry feet, turnip wants it moist, rice stands in it. Count tiles from the water: two is moist, four is dry, and past that it's parched.",
+        "choices": [
+          {
+            "text": "Something else.",
+            "to": "hub"
+          }
+        ]
+      },
+      "osier": {
+        "text": "Osier will have the bank you can't use. Cut it and it comes again, which is more than I can say for turnips.",
+        "choices": [
+          {
+            "text": "Something else.",
+            "to": "hub"
+          }
+        ]
+      },
+      "flax": {
+        "text": "Ten harvests, so you may be trusted with flax. Moist or wet. It's a blue you'll not see twice, unless you plant it twice.",
+        "choices": [
+          {
+            "text": "Something else.",
+            "to": "hub"
+          }
+        ]
+      },
+      "hops": {
+        "text": "Forty harvests. Hops, then. Moist ground, poles beside them, and the patience of a heron.",
+        "choices": [
+          {
+            "text": "Something else.",
+            "to": "hub"
+          }
+        ]
+      },
+      "cress": {
+        "text": "Cress wants running water, not a puddle. Still water makes soup, and not a good one.",
+        "choices": [
+          {
+            "text": "Something else.",
+            "to": "hub"
+          }
+        ]
+      },
+      "rice": {
+        "text": "Rice, in this valley. Well, it's your knees that'll be wet.",
+        "choices": [
+          {
+            "text": "Something else.",
+            "to": "hub"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "carter_main",
+    "npc": "watershed:carter_pellow",
+    "start": "hub",
+    "nodes": {
+      "hub": {
+        "text": "Wat Pellow. Mind the ruts. They were a road until somebody upstream had an idea.",
+        "choices": [
+          {
+            "text": "What's on the cart?",
+            "do": [
+              {
+                "openShop": "watershed:carter_yard"
+              }
+            ]
+          },
+          {
+            "text": "Where do I get stone?",
+            "to": "stone"
+          },
+          {
+            "text": "How's the road?",
+            "to": "road"
+          },
+          {
+            "text": "Good day."
+          }
+        ]
+      },
+      "stone": {
+        "text": "The Quarry Face, over the river on the north side. You cut it yourself. I'll buy what you don't want, and I'll not ask whose barrow it came in.",
+        "choices": [
+          {
+            "text": "Something else.",
+            "to": "hub"
+          }
+        ]
+      },
+      "road": {
+        "text": "Wet by the mill, wet by the Flats, and dry where nobody needs to go. I buy goods. I don't buy excuses about whose weir it was.",
+        "choices": [
+          {
+            "text": "Something else.",
+            "to": "hub"
+          }
+        ]
+      }
+    }
+  }
+]

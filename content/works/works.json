@@ -1,0 +1,53 @@
+[
+  {
+    "id": "works_sluice",
+    "name": "Sluice",
+    "kit": "watershed:sluice_kit",
+    "on": "land",
+    "raises": 6,
+    "animation": "sluice_open",
+    "closed": "sluice_closed"
+  },
+  {
+    "id": "works_weir",
+    "name": "Weir",
+    "kit": "watershed:weir_boards",
+    "on": "bed",
+    "raises": 2,
+    "apart": 24,
+    "animation": "weir"
+  },
+  {
+    "id": "works_wheel",
+    "name": "Mill wheel",
+    "kit": "watershed:wheel_kit",
+    "on": "land",
+    "animation": "wheel",
+    "turns": "wheel_turning"
+  },
+  {
+    "id": "works_stew_stake",
+    "name": "Stew stake",
+    "kit": "watershed:stew_stake",
+    "on": "any",
+    "pails": 16,
+    "animation": "stew_stake",
+    "keeps": "pond"
+  },
+  {
+    "id": "works_eel_trap",
+    "name": "Eel trap",
+    "kit": "watershed:eel_trap",
+    "on": "land",
+    "animation": "eel_trap",
+    "keeps": "eels"
+  },
+  {
+    "id": "works_gauge",
+    "name": "Staff gauge",
+    "kit": "watershed:staff_gauge",
+    "on": "land",
+    "animation": "gauge",
+    "keeps": "marks"
+  }
+]

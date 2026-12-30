@@ -1,0 +1,6 @@
+[
+  { "id": "climate_drizzle", "weather": "watershed:drizzle", "springs": 1.25, "becks": 1.25, "soil": "wetter" },
+  { "id": "climate_rain", "weather": "watershed:rain", "springs": 2, "becks": 2, "soil": "wetter" },
+  { "id": "climate_downpour", "weather": "watershed:downpour", "springs": 3, "becks": 4, "soil": "wetter" },
+  { "id": "climate_dry_wind", "weather": "watershed:dry_wind", "springs": 0.4, "becks": 0.4, "seepage": 2, "soil": "drier" }
+]

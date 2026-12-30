@@ -1,0 +1,221 @@
+[
+  {
+    "id": "lesson_level",
+    "name": "Water Finds Its Level",
+    "description": "The miller wants the marked hollow on the Lesson Ground filled, by ditch and not by bucket.",
+    "stages": [
+      {
+        "text": "Go to the Lesson Ground, south of the mill.",
+        "objectives": [
+          {
+            "reach": {
+              "map": "watershed:wend_valley",
+              "x": 270,
+              "y": 213,
+              "radius": 7
+            },
+            "text": "Reach the Lesson Ground"
+          }
+        ]
+      },
+      {
+        "text": "Choose the spade with 1. A tool works on the tile you click beside you, or on the one you face with F; R turns you. Dig each of the three tiles between the brook and the hollow once. You carry two earth: choose the barrow with 2 and tip some out of the way. When the hollow has filled, go back to the miller.",
+        "objectives": [
+          {
+            "custom": "lesson_hollow",
+            "text": "Fill the marked hollow by the brook, 6 pails deep"
+          }
+        ]
+      }
+    ],
+    "requires": {
+      "quests": []
+    },
+    "rewards": {
+      "currency": 5,
+      "flags": {
+        "watershed:lessons_done": 1
+      }
+    }
+  },
+  {
+    "id": "lesson_bank",
+    "name": "What Goes Up",
+    "description": "The miller wants the brook held up until it stands deep on the marked tile.",
+    "stages": [
+      {
+        "text": "Tip two earth in the brook just below the marked tile, and one on each bank beside the mark and the tile above it. Then wait, and go back to the miller.",
+        "objectives": [
+          {
+            "custom": "lesson_pond",
+            "text": "Hold the brook 12 pails deep on the marked tile"
+          }
+        ]
+      }
+    ],
+    "requires": {
+      "quests": [
+        "watershed:lesson_level"
+      ]
+    },
+    "rewards": {
+      "items": [
+        {
+          "item": "watershed:osier_setts",
+          "count": 6
+        }
+      ],
+      "flags": {
+        "watershed:lessons_done": 2,
+        "watershed:knows_osier": 1
+      }
+    }
+  },
+  {
+    "id": "lesson_wet_dry",
+    "name": "Wet End, Dry End",
+    "description": "Land of your own, and four crops that suit where they stand.",
+    "stages": [
+      {
+        "text": "Open the valley map with M: the empty squares are free plots. Stand on one, open the build window with U and claim it.",
+        "objectives": [
+          {
+            "flag": "watershed:tenancy_held",
+            "text": "Claim a free plot (M: map, U: claim)"
+          }
+        ]
+      },
+      {
+        "text": "Idony Marle at the stall knows what grows where.",
+        "objectives": [
+          {
+            "talk": "watershed:seedwife_marle",
+            "text": "Talk to Idony Marle, at the stall by the mill"
+          }
+        ]
+      },
+      {
+        "text": "Idony gave you eight barley and eight turnip seeds: choose them with 3 and plant on your own plot, with a click or F. Two tiles from water is moist, four is dry. Barley likes it dry, turnip moist. The survey overlay (H) shows the ground. The miller wants to hear of it.",
+        "objectives": [
+          {
+            "custom": "lesson_crops",
+            "text": "Have 4 crops of 2 kinds growing where they like it"
+          }
+        ]
+      }
+    ],
+    "requires": {
+      "quests": [
+        "watershed:lesson_bank"
+      ]
+    },
+    "rewards": {
+      "currency": 10,
+      "flags": {
+        "watershed:lessons_done": 3
+      }
+    }
+  },
+  {
+    "id": "lesson_gate",
+    "name": "A Gate Is a Promise",
+    "description": "A sluice of your own, that opens and closes when you said it would.",
+    "stages": [
+      {
+        "text": "Choose the works with 5 and put the sluice in a ditch, on your tenancy or on common land. It counts once water has stood on its tile.",
+        "objectives": [
+          {
+            "custom": "lesson_sluice",
+            "text": "Place the sluice in a ditch with water (5: works)"
+          }
+        ]
+      },
+      {
+        "text": "Stand beside the sluice, choose the works with 5 and click it, or face it and press F. In its window a click on a watch, or Tab and Space, opens or closes it: close one at least, and leave another open. Then tell the miller.",
+        "objectives": [
+          {
+            "custom": "lesson_schedule",
+            "text": "Open your sluice (click or F): close one watch, leave one open"
+          }
+        ]
+      }
+    ],
+    "requires": {
+      "quests": [
+        "watershed:lesson_wet_dry"
+      ]
+    },
+    "rewards": {
+      "items": [
+        {
+          "item": "watershed:cress_slips",
+          "count": 6
+        },
+        {
+          "item": "watershed:rice_seed",
+          "count": 6
+        }
+      ],
+      "flags": {
+        "watershed:lessons_done": 4,
+        "watershed:knows_cress": 1,
+        "watershed:knows_rice": 1
+      }
+    }
+  },
+  {
+    "id": "lesson_neighbour",
+    "name": "Downstream of Somebody",
+    "description": "Know what your water does while you are away, and whose hand was in it before you.",
+    "stages": [
+      {
+        "text": "Choose the works with 5 and put the staff gauge where you want to know the water. Click it, or face it and press F, and set both its marks in its window.",
+        "objectives": [
+          {
+            "custom": "lesson_gauge",
+            "text": "Place the staff gauge, open it (click or F) and set both marks (5: works)"
+          }
+        ]
+      },
+      {
+        "text": "Choose the survey staff with 4 and read a tile that somebody else worked. The miller's leat behind the mill will do. Wat Pellow sells the staff, in the yard east of the mill.",
+        "objectives": [
+          {
+            "custom": "lesson_survey",
+            "text": "Survey another's work, such as the leat behind the mill (4: staff)"
+          }
+        ]
+      },
+      {
+        "text": "Read the board at Sallow Mill. Ask the miller to show it to you.",
+        "objectives": [
+          {
+            "custom": "lesson_board",
+            "text": "Ask the miller to show you the board"
+          }
+        ]
+      },
+      {
+        "text": "Close the board and tell the miller whose it was, or press E beside the miller to talk over it.",
+        "objectives": [
+          {
+            "talk": "watershed:miller_quern",
+            "text": "Tell the miller, Barnaby Quern (E: talk)"
+          }
+        ]
+      }
+    ],
+    "requires": {
+      "quests": [
+        "watershed:lesson_gate"
+      ]
+    },
+    "rewards": {
+      "currency": 15,
+      "flags": {
+        "watershed:lessons_done": 5,
+        "watershed:wheel_discount": 1
+      }
+    }
+  }
+]

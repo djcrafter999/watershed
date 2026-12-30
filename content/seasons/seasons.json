@@ -1,0 +1,46 @@
+[
+  {
+    "id": "season_spring",
+    "season": "spring",
+    "weather": [
+      { "id": "clear", "weight": 4 },
+      { "id": "watershed:mist", "weight": 2 },
+      { "id": "watershed:drizzle", "weight": 3 },
+      { "id": "watershed:rain", "weight": 2 },
+      { "id": "watershed:downpour", "weight": 1 }
+    ]
+  },
+  {
+    "id": "season_summer",
+    "season": "summer",
+    "weather": [
+      { "id": "clear", "weight": 6 },
+      { "id": "watershed:mist", "weight": 1 },
+      { "id": "watershed:drizzle", "weight": 1 },
+      { "id": "watershed:rain", "weight": 1 },
+      { "id": "watershed:dry_wind", "weight": 3 }
+    ]
+  },
+  {
+    "id": "season_autumn",
+    "season": "autumn",
+    "weather": [
+      { "id": "clear", "weight": 3 },
+      { "id": "watershed:mist", "weight": 2 },
+      { "id": "watershed:drizzle", "weight": 3 },
+      { "id": "watershed:rain", "weight": 3 },
+      { "id": "watershed:downpour", "weight": 1 }
+    ]
+  },
+  {
+    "id": "season_winter",
+    "season": "winter",
+    "weather": [
+      { "id": "clear", "weight": 3 },
+      { "id": "watershed:mist", "weight": 2 },
+      { "id": "watershed:drizzle", "weight": 2 },
+      { "id": "watershed:rain", "weight": 3 },
+      { "id": "watershed:downpour", "weight": 2 }
+    ]
+  }
+]

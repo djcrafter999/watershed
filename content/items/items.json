@@ -1,0 +1,509 @@
+[
+  {
+    "id": "spade",
+    "name": "Spade",
+    "description": "Digs one spit from your tile or one beside it.",
+    "sprite": "watershed:items",
+    "animation": "spade",
+    "tags": [
+      "tool"
+    ],
+    "value": 10
+  },
+  {
+    "id": "hand_barrow",
+    "name": "Hand barrow",
+    "description": "Lets you carry up to 6 earth.",
+    "sprite": "watershed:items",
+    "animation": "hand_barrow",
+    "tags": [
+      "tool"
+    ],
+    "value": 15
+  },
+  {
+    "id": "earth",
+    "name": "Earth",
+    "description": "Tip it to raise a tile by one spit.",
+    "sprite": "watershed:items",
+    "animation": "earth",
+    "stackable": true,
+    "maxStack": 10
+  },
+  {
+    "id": "survey_staff",
+    "name": "Survey staff",
+    "description": "Reads a tile's height, water and flow, and who last worked it.",
+    "sprite": "watershed:items",
+    "animation": "survey_staff",
+    "tags": [
+      "tool"
+    ],
+    "value": 8
+  },
+  {
+    "id": "turf",
+    "name": "Turf",
+    "description": "Lay it on a raised tile: it holds against twice the flow.",
+    "sprite": "watershed:items",
+    "animation": "turf",
+    "stackable": true,
+    "tags": [
+      "material"
+    ],
+    "value": 2
+  },
+  {
+    "id": "stone",
+    "name": "Stone",
+    "description": "Lay it on a raised tile and water never wears it. Cut at the Quarry Face.",
+    "sprite": "watershed:items",
+    "animation": "stone",
+    "stackable": true,
+    "tags": [
+      "material"
+    ],
+    "value": 4
+  },
+  {
+    "id": "barley_seed",
+    "name": "Barley seed",
+    "description": "Grows on dry or moist ground: water 2 to 4 tiles away.",
+    "sprite": "watershed:items",
+    "animation": "barley_seed",
+    "stackable": true,
+    "tags": [
+      "seed"
+    ],
+    "value": 1
+  },
+  {
+    "id": "rice_seed",
+    "name": "Rice seed",
+    "description": "Grows standing in 1 to 7 pails of water.",
+    "sprite": "watershed:items",
+    "animation": "rice_seed",
+    "stackable": true,
+    "tags": [
+      "seed"
+    ],
+    "value": 3
+  },
+  {
+    "id": "barley",
+    "name": "Barley",
+    "description": "A sheaf of ripe barley.",
+    "sprite": "watershed:items",
+    "animation": "barley",
+    "stackable": true,
+    "tags": [
+      "harvest"
+    ],
+    "value": 2
+  },
+  {
+    "id": "rice",
+    "name": "Rice",
+    "description": "A bundle of ripe rice.",
+    "sprite": "watershed:items",
+    "animation": "rice",
+    "stackable": true,
+    "tags": [
+      "harvest"
+    ],
+    "value": 6
+  },
+  {
+    "id": "oat_seed",
+    "name": "Oat seed",
+    "description": "Grows on dry, moist or wet ground.",
+    "sprite": "watershed:items",
+    "animation": "oat_seed",
+    "stackable": true,
+    "tags": [
+      "seed"
+    ],
+    "value": 1
+  },
+  {
+    "id": "turnip_seed",
+    "name": "Turnip seed",
+    "description": "Grows on moist ground: water exactly 2 tiles away.",
+    "sprite": "watershed:items",
+    "animation": "turnip_seed",
+    "stackable": true,
+    "tags": [
+      "seed"
+    ],
+    "value": 1
+  },
+  {
+    "id": "flax_seed",
+    "name": "Flax seed",
+    "description": "Grows on moist or wet ground.",
+    "sprite": "watershed:items",
+    "animation": "flax_seed",
+    "stackable": true,
+    "tags": [
+      "seed"
+    ],
+    "value": 3
+  },
+  {
+    "id": "hop_sets",
+    "name": "Hop sets",
+    "description": "Grow on moist ground beside hop poles.",
+    "sprite": "watershed:items",
+    "animation": "hop_sets",
+    "stackable": true,
+    "tags": [
+      "seed"
+    ],
+    "value": 5
+  },
+  {
+    "id": "cress_slips",
+    "name": "Cress slips",
+    "description": "Grow in 1 to 7 pails of running water.",
+    "sprite": "watershed:items",
+    "animation": "cress_slips",
+    "stackable": true,
+    "tags": [
+      "seed"
+    ],
+    "value": 2
+  },
+  {
+    "id": "osier_setts",
+    "name": "Osier setts",
+    "description": "Grow on wet or flooded ground, and grow again after each cut.",
+    "sprite": "watershed:items",
+    "animation": "osier_setts",
+    "stackable": true,
+    "tags": [
+      "seed"
+    ],
+    "value": 2
+  },
+  {
+    "id": "oats",
+    "name": "Oats",
+    "description": "A sheaf of ripe oats.",
+    "sprite": "watershed:items",
+    "animation": "oats",
+    "stackable": true,
+    "tags": [
+      "harvest"
+    ],
+    "value": 2
+  },
+  {
+    "id": "turnip",
+    "name": "Turnip",
+    "description": "A round white turnip.",
+    "sprite": "watershed:items",
+    "animation": "turnip",
+    "stackable": true,
+    "tags": [
+      "harvest"
+    ],
+    "value": 3
+  },
+  {
+    "id": "flax",
+    "name": "Flax",
+    "description": "A bundle of blue flax.",
+    "sprite": "watershed:items",
+    "animation": "flax",
+    "stackable": true,
+    "tags": [
+      "harvest"
+    ],
+    "value": 6
+  },
+  {
+    "id": "hops",
+    "name": "Hops",
+    "description": "Green hop cones, papery and strong.",
+    "sprite": "watershed:items",
+    "animation": "hops",
+    "stackable": true,
+    "tags": [
+      "harvest"
+    ],
+    "value": 12
+  },
+  {
+    "id": "watercress",
+    "name": "Watercress",
+    "description": "A bunch of peppery watercress.",
+    "sprite": "watershed:items",
+    "animation": "watercress",
+    "stackable": true,
+    "tags": [
+      "harvest"
+    ],
+    "value": 4
+  },
+  {
+    "id": "withies",
+    "name": "Withies",
+    "description": "Long osier rods, for fences and baskets.",
+    "sprite": "watershed:items",
+    "animation": "withies",
+    "stackable": true,
+    "tags": [
+      "harvest"
+    ],
+    "value": 2
+  },
+  {
+    "id": "ditching_spade",
+    "name": "Ditching spade",
+    "description": "Digs one spit in a second.",
+    "sprite": "watershed:items",
+    "animation": "ditching_spade",
+    "tags": [
+      "tool"
+    ],
+    "value": 60
+  },
+  {
+    "id": "wheelbarrow",
+    "name": "Wheelbarrow",
+    "description": "Lets you carry up to 10 earth.",
+    "sprite": "watershed:items",
+    "animation": "wheelbarrow",
+    "tags": [
+      "tool"
+    ],
+    "value": 75
+  },
+  {
+    "id": "plank",
+    "name": "Plank",
+    "description": "Sawn board for sheds, gates and benches.",
+    "sprite": "watershed:items",
+    "animation": "plank",
+    "stackable": true,
+    "tags": [
+      "material"
+    ],
+    "value": 3
+  },
+  {
+    "id": "nails",
+    "name": "Nails",
+    "description": "A twist of square nails.",
+    "sprite": "watershed:items",
+    "animation": "nails",
+    "stackable": true,
+    "tags": [
+      "material"
+    ],
+    "value": 1
+  },
+  {
+    "id": "sluice_kit",
+    "name": "Sluice kit",
+    "description": "A gate for a ditch. It opens and closes by the watch.",
+    "sprite": "watershed:items",
+    "animation": "sluice_kit",
+    "stackable": true,
+    "tags": [
+      "works_kit"
+    ],
+    "value": 40
+  },
+  {
+    "id": "weir_boards",
+    "name": "Weir boards",
+    "description": "Raise the river 2 spits. The notch always lets some by.",
+    "sprite": "watershed:items",
+    "animation": "weir_boards",
+    "stackable": true,
+    "tags": [
+      "works_kit"
+    ],
+    "value": 60
+  },
+  {
+    "id": "wheel_kit",
+    "name": "Wheel kit",
+    "description": "A mill wheel for running water with a drop.",
+    "sprite": "watershed:items",
+    "animation": "wheel_kit",
+    "stackable": true,
+    "tags": [
+      "works_kit"
+    ],
+    "value": 120
+  },
+  {
+    "id": "stew_stake",
+    "name": "Stew stake",
+    "description": "Marks a pond for carp.",
+    "sprite": "watershed:items",
+    "animation": "stew_stake",
+    "stackable": true,
+    "tags": [
+      "works_kit"
+    ],
+    "value": 15
+  },
+  {
+    "id": "eel_trap",
+    "name": "Eel trap",
+    "description": "A basket for running water.",
+    "sprite": "watershed:items",
+    "animation": "eel_trap",
+    "stackable": true,
+    "tags": [
+      "works_kit"
+    ],
+    "value": 20
+  },
+  {
+    "id": "staff_gauge",
+    "name": "Staff gauge",
+    "description": "Tells you when the water crosses its marks.",
+    "sprite": "watershed:items",
+    "animation": "staff_gauge",
+    "stackable": true,
+    "tags": [
+      "works_kit"
+    ],
+    "value": 12
+  },
+  {
+    "id": "flour",
+    "name": "Flour",
+    "description": "Barley ground between millstones.",
+    "sprite": "watershed:items",
+    "animation": "flour",
+    "stackable": true,
+    "tags": [
+      "milled"
+    ],
+    "value": 10
+  },
+  {
+    "id": "oatmeal",
+    "name": "Oatmeal",
+    "description": "Oats ground between millstones.",
+    "sprite": "watershed:items",
+    "animation": "oatmeal",
+    "stackable": true,
+    "tags": [
+      "milled"
+    ],
+    "value": 10
+  },
+  {
+    "id": "linen",
+    "name": "Linen",
+    "description": "Flax beaten and washed at the fulling stocks.",
+    "sprite": "watershed:items",
+    "animation": "linen",
+    "stackable": true,
+    "tags": [
+      "milled"
+    ],
+    "value": 28
+  },
+  {
+    "id": "hulled_rice",
+    "name": "Hulled rice",
+    "description": "Rice with the husk off.",
+    "sprite": "watershed:items",
+    "animation": "hulled_rice",
+    "stackable": true,
+    "tags": [
+      "milled"
+    ],
+    "value": 26
+  },
+  {
+    "id": "millstones",
+    "name": "Millstones",
+    "description": "Gear for a mill wheel: barley to flour, oats to oatmeal.",
+    "sprite": "watershed:items",
+    "animation": "millstones",
+    "stackable": true,
+    "tags": [
+      "mill_gear"
+    ],
+    "value": 80
+  },
+  {
+    "id": "fulling_stocks",
+    "name": "Fulling stocks",
+    "description": "Gear for a mill wheel: flax to linen.",
+    "sprite": "watershed:items",
+    "animation": "fulling_stocks",
+    "stackable": true,
+    "tags": [
+      "mill_gear"
+    ],
+    "value": 110
+  },
+  {
+    "id": "rice_huller",
+    "name": "Rice huller",
+    "description": "Gear for a mill wheel: rice to hulled rice.",
+    "sprite": "watershed:items",
+    "animation": "rice_huller",
+    "stackable": true,
+    "tags": [
+      "mill_gear"
+    ],
+    "value": 110
+  },
+  {
+    "id": "fish_net",
+    "name": "Fish net",
+    "description": "Takes one grown carp from your pond, at its stew stake.",
+    "sprite": "watershed:items",
+    "animation": "fish_net",
+    "tags": [
+      "tool"
+    ],
+    "value": 12
+  },
+  {
+    "id": "carp_fry",
+    "name": "Carp fry",
+    "description": "Stock a pond with them at its stew stake. They grow in a few valley days.",
+    "sprite": "watershed:items",
+    "animation": "carp_fry",
+    "stackable": true,
+    "tags": [
+      "stock"
+    ],
+    "value": 3
+  },
+  {
+    "id": "carp",
+    "name": "Carp",
+    "description": "Fat and slow. Netted from a pond.",
+    "sprite": "watershed:items",
+    "animation": "carp",
+    "stackable": true,
+    "tags": [
+      "fish"
+    ],
+    "value": 16
+  },
+  {
+    "id": "eel",
+    "name": "Eel",
+    "description": "Came to the trap by itself.",
+    "sprite": "watershed:items",
+    "animation": "eel",
+    "stackable": true,
+    "tags": [
+      "fish"
+    ],
+    "value": 20
+  }
+]
