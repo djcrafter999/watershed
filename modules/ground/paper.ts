@@ -10,7 +10,7 @@ const CSS = `
 .tw-panels .tw-window { background: #2c2118f5; border: 2px solid #1f160e; border-radius: 5px; box-shadow: inset 0 0 0 1px #8a6d45, 0 6px 20px #0008; }
 .tw-panels .tw-window-title { background: #5a3f28; color: #f7e9c6; border-bottom: 1px solid #1f160e; border-radius: 3px 3px 0 0; padding: 5px 10px; font: 600 15px Georgia, 'Times New Roman', serif; }
 .tw-panels .tw-window-title button { color: #e2c994; padding: 0 4px; }
-.tw-panels .tw-window-body { padding: 8px 10px; }
+.tw-panels .tw-window-body { box-sizing: border-box; padding: 8px 10px; }
 .tw-panels .tw-window-body:has(.ws-paper), .tw-panels .tw-window-body.ws-paper { background: #efe5c8; border-radius: 0 0 3px 3px; padding: 12px 14px; }
 /* Nothing is written smaller than 13 pixels, but for the counts and names in the bag's small squares. */
 .tw-panels, .tw-panels .tw-chat { font-size: 14px; }
@@ -39,19 +39,6 @@ const CSS = `
 .tw-chat .tw-chat-log { background: #2c2118d0; }
 .tw-chat .tw-chat-input { background: #2c2118e6; border-color: #8a6d45; }
 `;
-/**
- * ENGINE-GAP: https://github.com/djcrafter999/watershed/issues/14. The
- * engine's windows grow past the page: the build window's 24 buildables hid
- * the tool bar and ran off the bottom. Windows end above the tool bar here, or above the bag
- * when that is open, and scroll. Remove when the engine keeps its windows on the page.
- */
-const FIT = `
-.tw-panels .tw-window-body { max-height: calc(100vh - 60px); overflow-y: auto; box-sizing: border-box; }
-.tw-dock-top-right { max-height: calc(100vh - 230px); }
-.tw-panels:has(.tw-dock-bottom-right .tw-window:not([hidden])) .tw-dock-top-right { max-height: calc(100vh - 430px); }
-.tw-dock-top-right > * { flex-shrink: 0; }
-.tw-dock-top-right > .tw-window:not([hidden]) { display: flex; flex-direction: column; flex-shrink: 1; min-height: 0; }
-`;
 const ID = 'watershed-paper';
 
 /** Puts the look on the page, once. */
@@ -59,6 +46,6 @@ export function layPaper(): void {
   if (document.getElementById(ID) !== null) return;
   const style = document.createElement('style');
   style.id = ID;
-  style.textContent = CSS + FIT;
+  style.textContent = CSS;
   document.head.append(style);
 }
