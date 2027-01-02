@@ -40,6 +40,8 @@ export default defineGame({
   viewRadius: 24,
   player: { sprite: 'watershed:tenant_1', speedMs: 200 },
   // Listed one by one: kit-rpg would bring in modules this game turns off (docs/engine-notes.md).
+  // Names and speech as large as the text in windows. Nothing here is dark, so every name may stand above rain and water.
+  mapText: { names: 14, floating: 14, aboveDark: 'all' },
   modules: [
     [flags, {}],
     [inventory, { currency: { name: 'coin', sprite: 'watershed:items' }, groundSprite: 'watershed:items' }],
