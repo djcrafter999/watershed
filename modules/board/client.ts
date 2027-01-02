@@ -182,13 +182,16 @@ export const board = defineClient(boardModule, (ctx) => {
       return undefined;
     },
   });
-  ctx.bind('KeyM', 'The valley map', () => {
-    if (panel.isOpen && tab === MAP) return panel.close();
+  const mapOpen = (): boolean => panel.isOpen && tab === MAP;
+  const toggleMap = (): void => {
+    if (mapOpen()) return panel.close();
     tab = MAP;
     from = undefined;
     fresh = true;
     panel.open();
-  });
+  };
+  ctx.bind('KeyM', 'The valley map', toggleMap);
+  tools.button({ name: 'Map', press: toggleMap, isOpen: mapOpen });
   ctx.on(OpenedEvent, () => {
     tab = 0;
     fresh = true;

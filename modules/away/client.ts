@@ -19,7 +19,7 @@ export const away = defineClient(awayModule, (ctx) => {
     position: 'center',
     mount(el) {
       el.classList.add('ws-paper');
-      el.style.cssText = 'min-width:320px;max-width:460px;max-height:50vh;overflow:auto;display:flex;flex-direction:column;gap:8px';
+      el.style.cssText = 'min-width:min(320px, calc(100vw - 52px));max-width:460px;max-height:50vh;overflow:auto;display:flex;flex-direction:column;gap:8px';
       paint = () => {
         el.replaceChildren(
           ...[...list.entries].reverse().map(({ hours, text }, i) => {
@@ -42,6 +42,7 @@ export const away = defineClient(awayModule, (ctx) => {
     },
   });
   ctx.bind('KeyN', 'While you were away', () => panel.toggle());
+  tools.button({ name: 'News', press: () => panel.toggle(), isOpen: () => panel.isOpen });
   ctx.on(AwayEvent, (e) => {
     list = e;
     paint();

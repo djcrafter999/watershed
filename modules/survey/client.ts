@@ -40,9 +40,11 @@ export const survey = defineClient(surveyModule, (ctx): SurveyClientApi => {
 
   let shown = false;
   // The plan's L opens the engine's quest log (docs/engine-notes.md).
-  ctx.bind('KeyH', 'Show heights', () => {
+  const toggle = (): void => {
     shown = !shown;
-  });
+  };
+  ctx.bind('KeyH', 'Show heights', toggle);
+  ground.tools.button({ name: 'Heights', press: toggle, isOpen: () => shown });
   const me = (): string | undefined => {
     const id = ctx.self();
     return id === null ? undefined : ctx.entity(id)?.get(Name)?.name;

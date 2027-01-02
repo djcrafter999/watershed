@@ -28,9 +28,18 @@ export interface Tool {
   /** The tool used on a tile in reach. A refusal is told to the player. */
   use(tile: { readonly x: number; readonly y: number }): Promise<IntentResult> | undefined;
 }
+/** A button on the bar for what only a key opens. Touch screens show these in place of the line of keys. */
+export interface TouchButton {
+  readonly name: string;
+  /** Does what the key does: opens it, or closes it when it is open. */
+  press(): void;
+  isOpen(): boolean;
+}
 export interface ToolBar {
   /** Puts a tool on the bar. Other modules add theirs in their setup. */
   add(tool: Tool): void;
+  /** Adds a button for touch screens. */
+  button(button: TouchButton): void;
   /** Chooses the tool of a slot, or puts it away when it is chosen already. */
   choose(slot: number): void;
   chosen(): number | null;
@@ -56,6 +65,7 @@ export function toolBar(
   refusal: (code: string) => string | undefined,
 ): ToolBar {
   const tools = new Map<number, Tool>();
+  const buttons: TouchButton[] = [];
   let chosen: number | null = null;
   /** The engine's `log` goes to the browser's console, which no player sees. */
   let said = { line: '', until: 0, refusal: false };
@@ -116,7 +126,28 @@ export function toolBar(
       el.classList.add('ws-paper', 'ws-bar');
       el.style.cssText = 'padding:10px 12px;box-sizing:border-box';
       let last = '';
+      // Kept between drawings, so that a finger on a button does not lose it.
+      const touch = document.createElement('div');
+      touch.className = 'ws-row ws-touch';
+      const shown: { readonly it: TouchButton; readonly el: HTMLButtonElement }[] = [];
       ctx.onFrame(() => {
+        for (const it of buttons.slice(shown.length)) {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.textContent = it.name;
+          b.addEventListener('click', () => {
+            b.blur();
+            it.press();
+          });
+          touch.append(b);
+          shown.push({ it, el: b });
+        }
+        for (const { it, el: b } of shown) {
+          const open = String(it.isOpen());
+          if (b.getAttribute('aria-pressed') === open) continue;
+          b.setAttribute('aria-pressed', open);
+          b.className = open === 'true' ? 'ws-button ws-now' : 'ws-button';
+        }
         const line = performance.now() < said.until ? said.line : '';
         const key = `${chosen} ${tools.size} ${earth()} ${hint()} ${line}`;
         if (key === last) return;
@@ -150,17 +181,17 @@ export function toolBar(
         says.textContent = hint();
         note.append(says, carried);
         const keys = document.createElement('div');
-        keys.className = 'ws-faint';
+        keys.className = 'ws-faint ws-keys';
         keys.style.cssText = 'margin-top:4px;max-width:364px;font-size:13px';
         keys.textContent = KEYS;
         const told = document.createElement('div');
         told.setAttribute('role', 'status');
         told.style.cssText = `margin-bottom:6px;max-width:364px;font-size:15px;font-weight:600;display:${line === '' ? 'none' : 'block'}`;
         told.textContent = line;
-        el.replaceChildren(told, row, note, keys);
+        el.replaceChildren(told, row, note, keys, touch);
       });
       return undefined;
     },
   });
-  return { add: (tool) => tools.set(tool.slot, tool), choose, clicksPast: (pass) => void past.push(pass), onClick: (handler) => void others.push(handler), click: (tile) => clicked(tile, 'primary') || others.some((take) => take(tile)), chosen: () => chosen, say: (line) => say(line), use };
+  return { add: (tool) => tools.set(tool.slot, tool), button: (button) => void buttons.push(button), choose, clicksPast: (pass) => void past.push(pass), onClick: (handler) => void others.push(handler), click: (tile) => clicked(tile, 'primary') || others.some((take) => take(tile)), chosen: () => chosen, say: (line) => say(line), use };
 }

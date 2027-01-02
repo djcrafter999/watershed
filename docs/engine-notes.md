@@ -565,7 +565,11 @@ What matters here:
 - **A phone shows the page at its real width,** with a row of window buttons. At
   390 pixels the board ran off both sides and the tool bar off one. Rows of buttons
   wrap there now (`modules/ground/paper.ts`). The map (M), the news (N) and the
-  heights (H) have no such button: they are keys of our own, not of a panel.
+  heights (H) are not in that row: a button there opens one whole window and is
+  named by its title, while the map is a tab, the heights are no window and the news is
+  titled "While you were away". Their buttons are on the tool bar
+  (`button` in `modules/ground/tools.ts`). The map and the news end above them
+  (`modules/ground/paper.ts`), as a window in the middle of a short page would cover them.
 - **The engine writes its text sizes another way,** `calc(10px * ...)`. The
   rules of `paper.ts` that make small text larger look for that now. Without it the
   counts in the bag were 10 pixels high again.
