@@ -1,5 +1,5 @@
 import type { EffectItem } from '@flagstone-engine/client';
-import { DUG, FACED, MADE, TURFED } from './shared.ts';
+import { LOOKS } from './shared.ts';
 
 /** What the drawing reads of a tile; undefined where nothing is known yet. */
 export interface GroundView {
@@ -23,12 +23,13 @@ const BANDS = [
   { color: 0xf0ffb0, alpha: 0.14 },
   { color: 0xf0ffb0, alpha: 0.32 },
 ] as const;
-/** Flat colours; the drawn looks wait in content/sprites/worked.png (issue 22). */
-const LOOK_COLORS: Readonly<Record<number, { color: number; alpha: number }>> = {
-  [DUG]: { color: 0x5a3a20, alpha: 0.82 },
-  [MADE]: { color: 0xb98a50, alpha: 0.82 },
-  [TURFED]: { color: 0x3f7a3a, alpha: 0.82 },
-  [FACED]: { color: 0x9a9a94, alpha: 0.9 },
+/** The sheet of worked ground (tools/worked.ts): a row for each look code from 1, of this many frames. */
+export const WORKED_SPRITE = 'watershed:worked';
+const VARIANTS = 3;
+/** The frame of a look on a tile: always the same there, and mixed without a pattern over a stretch of ground. */
+export const workedFrame = (look: number, x: number, y: number): number => {
+  const n = Math.imul(Math.imul(x + 1, 374761393) ^ Math.imul(y + 1, 668265263), 1274126177);
+  return (look - 1) * VARIANTS + (((n ^ (n >>> 15)) >>> 0) % VARIANTS);
 };
 /** Effects are drawn over people (docs/engine-notes.md), so where somebody stands they are this much thinner. */
 export const COVERED = 0.35;
@@ -40,6 +41,7 @@ export const band = (height: number): number => Math.min(4, Math.floor(height / 
 /** Height shades, worked ground and step lines of the tiles in view. */
 export function groundItems(view: GroundView, b: Bounds): EffectItem[] {
   const out: EffectItem[] = [];
+  const worked: EffectItem[] = [];
   const lines: EffectItem[] = [];
   /** One rectangle for each run of like tiles in a row. */
   const run = (y: number, styleOf: (x: number) => { color: number; alpha: number } | undefined): void => {
@@ -57,9 +59,10 @@ export function groundItems(view: GroundView, b: Bounds): EffectItem[] {
     run(y, (x) => {
       const h = view.height(x, y);
       if (h === undefined) return undefined;
-      const worked = LOOK_COLORS[view.look(x, y)];
-      if (worked === undefined) return BANDS[band(h)];
-      return view.covered(x, y) ? { color: worked.color, alpha: worked.alpha * COVERED } : worked;
+      const look = view.look(x, y);
+      if (look < 1 || look >= LOOKS.length) return BANDS[band(h)];
+      worked.push({ kind: 'sprite', sprite: WORKED_SPRITE, frame: workedFrame(look, x, y), x: x + 0.5, y: y + 0.5, alpha: view.covered(x, y) ? COVERED : 1 });
+      return undefined;
     });
     for (let x = b.x0; x < b.x1; x++) {
       const h = view.height(x, y);
@@ -83,7 +86,7 @@ export function groundItems(view: GroundView, b: Bounds): EffectItem[] {
       }
     }
   }
-  return [...out, ...lines];
+  return [...out, ...worked, ...lines];
 }
 const SIDES = [
   [0, -1],

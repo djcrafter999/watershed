@@ -62,7 +62,7 @@ to M5. M6 swaps everything.
 | Asset | Kind (tileset / sprite / icon / effect) | Frames or tiles | Used by | Milestone | Placeholder ok until |
 |-------|-----------------------------------------|-----------------|---------|-----------|----------------------|
 | Terrain: grass, meadow, hill, rock, river bed, with edges | tileset | about 48 tiles | Both maps | M6 | M6 |
-| Worked ground looks: dug, made, turfed, stone-faced | effect sprite | 4 frames, plus 12 edge frames | `ground` client | M6 | M6 |
+| Worked ground looks: dug, made, turfed, stone-faced | effect sprite | 4 looks x 3 frames; the step lines are their edges | `ground` client | M6 | M6 |
 | Mill, stall, yard, board, weather glass | tileset | about 40 tiles | Sallow Mill | M6 | M6 |
 | Quarry Face | tileset | 6 tiles | Wend valley | M6 | M6 |
 | Buildable tiles: gravel path, plank walk, cobbled yard, flag floor, drystone wall | tileset | 5 tiles, plus wall ends | Building | M6 | M6 |
