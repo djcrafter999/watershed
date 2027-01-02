@@ -14,7 +14,6 @@ modules: [[flags, {}], [inventory, {}], [dialogue, {}], [shops, {}], [mill, { st
   seeds the character has learned (`stallFor` in `shared.ts` picks the
   shop by the `watershed:knows_*` flags).
 
-In the browser, keys 1 to 9 pick the numbered answers of an open dialogue;
-the tool bar gets keys 1 to 5 back when it closes.
+In the browser, a click on somebody to talk to talks, whatever tool is chosen.
 
 The harvests that teach flax and hops are counted by the crops module.

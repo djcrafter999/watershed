@@ -34,8 +34,6 @@ export interface ToolBar {
   /** Chooses the tool of a slot, or puts it away when it is chosen already. */
   choose(slot: number): void;
   chosen(): number | null;
-  /** Keys 1 to 5 are offered to `take` first: true means it used the key, such as for an answer in a dialogue. */
-  keysFirst(take: (slot: number) => boolean): void;
   /** Clicks beside the player are offered to `pass` first: true means the tile holds something the click is for, such as somebody to talk to, and the tool leaves it alone. */
   clicksPast(pass: (tile: { readonly x: number; readonly y: number }) => boolean): void;
   /** What a click beside the player does where no tool takes it: true when it was for the asked module. The F key clicks through this. */
@@ -71,12 +69,9 @@ export function toolBar(
     if (chosen !== slot) chosen = slot;
     else if (tool.again?.() !== true) chosen = null;
   };
-  const first: ((slot: number) => boolean)[] = [];
   const past: ((tile: { readonly x: number; readonly y: number }) => boolean)[] = [];
   for (const slot of SLOTS)
-    ctx.bind(`Digit${slot}`, `Tool ${slot}`, () => {
-      if (!first.some((take) => take(slot))) choose(slot);
-    });
+    ctx.bind(`Digit${slot}`, `Tool ${slot}`, () => choose(slot));
 
   const use = async (slot: number, tile: { readonly x: number; readonly y: number }): Promise<void> => {
     const tool = tools.get(slot);
@@ -167,5 +162,5 @@ export function toolBar(
       return undefined;
     },
   });
-  return { add: (tool) => tools.set(tool.slot, tool), choose, keysFirst: (take) => void first.push(take), clicksPast: (pass) => void past.push(pass), onClick: (handler) => void others.push(handler), click: (tile) => clicked(tile, 'primary') || others.some((take) => take(tile)), chosen: () => chosen, say: (line) => say(line), use };
+  return { add: (tool) => tools.set(tool.slot, tool), choose, clicksPast: (pass) => void past.push(pass), onClick: (handler) => void others.push(handler), click: (tile) => clicked(tile, 'primary') || others.some((take) => take(tile)), chosen: () => chosen, say: (line) => say(line), use };
 }
