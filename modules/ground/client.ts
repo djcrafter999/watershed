@@ -22,7 +22,6 @@ import {
 } from './shared.ts';
 import { ChunkTiles, placeOf } from './tiles.ts';
 import { faceKeys } from './face.ts';
-import { windowKeys } from './keys.ts';
 import { type ToolBar, toolBar } from './tools.ts';
 
 /** The ground module's browser API. */
@@ -142,7 +141,6 @@ export const ground = defineClient(groundModule, (ctx): GroundClientApi => {
       return drawn.items;
     },
   });
-  windowKeys(ctx);
   const tools = toolBar(ctx, ctx.config, refusal);
   faceKeys(ctx, tools);
   const icon = (animation: string) => ({ sprite: 'watershed:items', animation });
