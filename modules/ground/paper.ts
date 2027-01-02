@@ -39,6 +39,19 @@ const CSS = `
 .tw-chat .tw-chat-tabs button.active { background: #5a3f28; color: #fff3d2; }
 .tw-chat .tw-chat-log { background: #2c2118d0; }
 .tw-chat .tw-chat-input { background: #2c2118e6; border-color: #8a6d45; }
+/* A touch screen has no keys: buttons for what only a key opens stand in place of the line that names them. */
+.ws-row.ws-touch { display: none; margin-top: 5px; }
+@media (pointer: coarse) {
+  .ws-row.ws-touch { display: flex; }
+  .ws-touch > .ws-button { flex: 1 1 0; min-height: 36px; }
+  /* A tap leaves the button hovered: it still shows that it is on. */
+  .ws-touch > .ws-button.ws-now:hover { background: #e3c98f; }
+  .ws-keys { display: none; }
+  /* On a short page the day and the hints reach down to the tool bar, and lie under it. */
+  .ws-bar { position: relative; z-index: 1; }
+  /* The map and the news end above these buttons, which are 110 pixels from the foot of the page, so the same button closes them. */
+  .tw-dock-center:has([data-panel="board:board"]:not([hidden]), [data-panel="away:list"]:not([hidden])) { top: calc(50% - 39px); max-height: calc(100% - 142px); }
+}
 /* A phone held upright: rows of buttons wrap, and the tool bar and the board take the page's width. */
 @media (max-width: 700px) {
   .ws-row { display: flex; flex-wrap: wrap; }

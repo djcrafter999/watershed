@@ -500,7 +500,9 @@ The engine's own windows (bag, shop, talk) have the same frame and a dark page.
   shaded while a tool is chosen, and R turns the player on the spot. The
   barrow's key pressed again goes from earth to turf and stone, while
   there is some in the bag. A click on somebody to talk to talks,
-  whatever tool is chosen. The keys of the windows stand under the tools. The
+  whatever tool is chosen. The keys of the windows stand under the tools.
+  A touch screen shows three buttons there instead, News, Heights and Map,
+  for what only a key opens; each opens and closes it as its key does. The
   seed clicked on a growing crop tells how far it is, and when it is ripe
   or why it is not growing. Planting where the crop does not grow is
   allowed, and the player is told.

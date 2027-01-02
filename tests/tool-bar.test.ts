@@ -66,3 +66,53 @@ test('a refusal goes once something worked, and other news stays', async () => {
   expect(await told()).toBe('Height 14, dry.');
   vi.unstubAllGlobals();
 });
+
+test('a touch button opens and closes what its key does, and shows whether it is open', () => {
+  type El = { textContent?: string; className?: string; children: El[]; attributes: Map<string, string>; click?: () => void };
+  const el = () => {
+    const it: El = { children: [], attributes: new Map() };
+    return Object.assign(it, {
+      style: {},
+      dataset: {},
+      classList: { add: () => undefined },
+      setAttribute: (name: string, value: string) => void it.attributes.set(name, value),
+      getAttribute: (name: string) => it.attributes.get(name) ?? null,
+      addEventListener: (_: string, listener: () => void) => void (it.click = listener),
+      append: (...more: El[]) => void it.children.push(...more),
+      replaceChildren: (...all: El[]) => void (it.children = all),
+      blur: () => undefined,
+    });
+  };
+  vi.stubGlobal('document', { createElement: el, getElementById: () => ({}), head: { append: () => undefined } });
+  const frames: (() => void)[] = [];
+  const root = el();
+  const ctx = {
+    bind: () => undefined,
+    onTileClick: () => undefined,
+    panel: ({ mount }: { mount(el: unknown): void }) => mount(root),
+    onFrame: (frame: () => void) => void frames.push(frame),
+    self: () => null,
+  };
+  const bar = toolBar(ctx as never, GroundConfigSchema.parse({}), () => undefined);
+  let open = false;
+  bar.button({
+    name: 'Map',
+    press: () => {
+      open = !open;
+    },
+    isOpen: () => open,
+  });
+  const draw = (): El | undefined => {
+    for (const frame of frames) frame();
+    return root.children.find((c) => c.className?.includes('ws-touch'))?.children[0];
+  };
+  const button = draw();
+  expect(button?.textContent).toBe('Map');
+  for (const now of [false, true, false]) {
+    expect(draw()).toBe(button);
+    expect(open).toBe(now);
+    expect(button?.attributes.get('aria-pressed')).toBe(String(now));
+    button?.click?.();
+  }
+  vi.unstubAllGlobals();
+});

@@ -78,5 +78,6 @@ bar: keys 1 to 5 choose a tool, and a click on the player's tile or one
 beside it uses it there. F clicks the tile the player faces and R turns the
 player (`face.ts`). API: `height`, `look`, `covered`, `version`,
 `coveredKey`, `hand` (who last worked a tile), and `tools` (`add` puts another module's
-tool on the bar, `say` tells the player something over it, `onClick`
+tool on the bar, `say` tells the player something over it, `button`
+puts a button there for touch screens, `onClick`
 takes a click beside the player that no tool took).
