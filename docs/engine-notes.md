@@ -48,7 +48,7 @@ in seven modules this game turns off.
 | `valleyclock` | The saved calendar; weather by season; the weather glass | weather, chat | M2 |
 | `places` | The named places as map markers; tells each player which one they are at; the place's name on the HUD | none | M2 |
 | `tenancy` | Visits, fallow countdown, build caps, wind, who may dig where | building, flags, ground | M3 |
-| `mill` | First coin, the seedwife's stall by what is learned, number keys in dialogues | flags, inventory, dialogue, shops, ground | M3 |
+| `mill` | First coin, the seedwife's stall by what is learned | flags, inventory, dialogue, shops, ground | M3 |
 | `lessons` | The miller's lessons and the Lesson Ground's reset | quests, dialogue, ground, water, crops, tenancy | M3 |
 | `hud` | Day, watch, weather and wind on the screen | valleyclock, tenancy | M3 |
 | `works` | Sluices, weirs, wheels and mills, ponds, eel traps, gauges, herons | ground, water, crops, inventory, flags, npc, building, valleyclock, tenancy, places, away | M4 |
