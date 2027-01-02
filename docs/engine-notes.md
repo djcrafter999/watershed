@@ -627,8 +627,10 @@ All of these were checked on 1.6.0 on 2027-01-02 and are still there.
 - **The bag needs a mouse (issue 19).** Moving, dropping, using and offering
   an item take dragging or a double click. No stand-in.
 - **The build window's ghost is only green or red (issue 20).** No stand-in.
-  Names over people are 10 pixels high and floating text 11: 1.6.0 can make them
-  larger with `mapText` in `flagstone.config.ts`, which the game does not use yet.
+  The other half of that issue, small names and speech on the map, is settled
+  with `mapText` in `flagstone.config.ts`.
+- **A speech line lies over its speaker's own name (issue 26).** Both start just above the
+  head. No stand-in.
 - **A click on somebody's head misses them (issue 16).** People are half a
   tile taller than their tile, and only a click on that tile counts. No
   workaround; nothing waits on it.

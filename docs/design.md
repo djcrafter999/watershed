@@ -510,7 +510,9 @@ The engine's own windows (bag, shop, talk) have the same frame and a dark page.
 - **Never by colour alone:** every tint of the survey overlay has a sign of
   its own shape, an ailing crop has a drop (too wet) or a sun (too dry), and
   the map draws free, held and fallow plots differently. Text in windows is
-  13 pixels or more, but for the slot names of the equipment window.
+  13 pixels or more, but for the slot names of the equipment window. Names
+  and speech on the map are 14 pixels, and rain and water are drawn under
+  them.
 - **Less motion:** for a player whose system asks for reduced motion, the
   flow marks, the foam, the lesson marks, rain and turning wheels hold
   still, and there are no bursts of clods or spray.
