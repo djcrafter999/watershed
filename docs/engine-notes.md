@@ -629,7 +629,7 @@ All of these were checked on 1.6.0 on 2027-01-02 and are still there.
 - **The build window's ghost is only green or red (issue 20).** No stand-in.
   The other half of that issue, small names and speech on the map, is settled
   with `mapText` in `flagstone.config.ts`.
-- **A speech line lies over its speaker's own name.** Both start just above the
+- **A speech line lies over its speaker's own name (issue 26).** Both start just above the
   head. No stand-in.
 - **A click on somebody's head misses them (issue 16).** People are half a
   tile taller than their tile, and only a click on that tile counts. No
