@@ -558,7 +558,7 @@ What matters here:
 - **Effect layers draw by `order`** (issue 11). The tints of the survey overlay
   had order 50 and lay under the crops only because of the old bug. They have a
   layer of their own now, under the crops, so the signs of ailing crops stay in
-  sight. The drawn looks of worked ground can come now (issue 22).
+  sight. Worked ground is drawn from its sheet of looks since then.
 - **Less motion holds everything still** (issue 21): rain, spray and turning
   wheels too. None of our particles is `essential`, because the ground, the water and
   the gate show what happened.

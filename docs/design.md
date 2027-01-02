@@ -523,6 +523,9 @@ The engine's own windows (bag, shop, talk) have the same frame and a dark page.
   water drops 2 spits or more.
 - **Height drawing:** five shades by height band, a dark line on the low
   side of every 1-spit step and a heavier one at steps of 3 or more.
+- **Worked ground drawing:** dug ground shows spade cuts in dark earth, made
+  ground loose light earth, turf its sods and facing its courses of stone.
+  Each has three drawings, mixed over the ground.
 - **Sound:** running water within 6 tiles is a trickle under a flow of 3,
   a run up to 8 and a roar above. The spade, the barrow, a sluice and a
   turning wheel are heard near them, rain while it falls. A heron calls

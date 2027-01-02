@@ -5,7 +5,7 @@ import { scenario } from '@flagstone-engine/testkit';
 import { expect, test } from 'vitest';
 import { ground as groundClient } from '../modules/ground/client.ts';
 import { groundItems } from '../modules/ground/draw.ts';
-import { DUG, GroundChunk, MADE } from '../modules/ground/shared.ts';
+import { DUG, GroundChunk, MADE, TURFED, FACED } from '../modules/ground/shared.ts';
 import { give, idOf, onSlope, openGame, slope } from './support/game.ts';
 import { blank } from '../tools/png.ts';
 import { drawWorld, expectGolden, pixel } from './support/golden.ts';
@@ -238,13 +238,13 @@ scenario('a bot gets the nine chunks round it, and only changes near it', async 
   expect(changes()).toBe(1);
 });
 
-test('dug and made ground draw differently from original ground', () => {
+test('dug, made, turfed and faced ground draw differently from original ground', () => {
   const heights = [
     [12, 12, 12, 11, 11, 8],
     [12, 11, 13, 11, 17, 8],
     [12, 12, 12, 11, 11, 8],
   ];
-  const looks: Record<string, number> = { '1,1': DUG, '2,1': MADE, '4,1': MADE };
+  const looks: Record<string, number> = { '1,1': DUG, '2,1': MADE, '4,1': MADE, '0,2': TURFED, '1,2': FACED };
   const img = blank(6 * 32, 3 * 32, [90, 160, 72]);
   const world = groundItems(
     { height: (x, y) => heights[y]?.[x], look: (x, y) => looks[`${x},${y}`] ?? 0, covered: () => false },
@@ -252,8 +252,21 @@ test('dug and made ground draw differently from original ground', () => {
   );
   drawWorld(img, world);
   const middle = (x: number, y: number) => pixel(img, x * 32 + 16, y * 32 + 16);
-  expect(new Set([middle(0, 0), middle(1, 1), middle(2, 1)]).size).toBe(3);
+  expect(new Set([middle(0, 0), middle(1, 1), middle(2, 1), middle(0, 2), middle(1, 2)]).size).toBe(5);
   expectGolden('worked-ground', img);
+});
+
+test('worked ground is drawn from its row of the sheet, under the step lines, and thinly where somebody stands', () => {
+  const look = (x: number): number => [DUG, MADE, TURFED, FACED][Math.floor(x / 10)] ?? 0;
+  const view = { height: (x: number) => (x < 20 ? 10 : 12), look, covered: (x: number) => x === 5 };
+  const items = groundItems(view, { x0: 0, y0: 0, x1: 41, y1: 1 });
+  const drawn = items.flatMap((i) => (i.kind === 'sprite' ? [i] : []));
+  expect(drawn.map((i) => Math.floor(i.frame / 3))).toEqual(Array.from({ length: 40 }, (_, x) => Math.floor(x / 10)));
+  for (let row = 0; row < 4; row++) expect(new Set(drawn.slice(row * 10, row * 10 + 10).map((i) => i.frame)).size).toBe(3);
+  expect(drawn.filter((i) => i.alpha !== 1).map((i) => i.x)).toEqual([5.5]);
+  // Ground nobody worked keeps its shade, the looks come next and the lines last.
+  expect(items.map((i) => i.kind).join(' ')).toMatch(/^rect( sprite){40}( rect)+$/);
+  expect(groundItems(view, { x0: 0, y0: 0, x1: 41, y1: 1 })).toEqual(items);
 });
 
 scenario('the client draws what the server sends', async (t) => {

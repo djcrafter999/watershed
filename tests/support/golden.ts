@@ -44,7 +44,7 @@ export function expectGolden(name: string, img: Image): void {
 }
 
 const sheets = new Map<string, { image: Image; w: number; h: number }>();
-/** Draws world items at 32 pixels a tile, with the game's own sprite sheets. In item order, which the browser does not keep (issue 11). */
+/** Draws world items at 32 pixels a tile, with the game's own sprite sheets. In item order, as the browser does. */
 export function drawWorld(img: Image, world: readonly EffectItem[]): void {
   const sheetOf = (sprite: string): { image: Image; w: number; h: number } => {
     const known = sheets.get(sprite);
