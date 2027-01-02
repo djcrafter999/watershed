@@ -512,9 +512,8 @@ The engine's own windows (bag, shop, talk) have the same frame and a dark page.
   the map draws free, held and fallow plots differently. Text in windows is
   13 pixels or more, but for the slot names of the equipment window.
 - **Less motion:** for a player whose system asks for reduced motion, the
-  flow marks, the foam and the lesson marks hold still, and there are no
-  bursts of clods or spray. Rain, the spray of works and turning wheels
-  still move.
+  flow marks, the foam, the lesson marks, rain and turning wheels hold
+  still, and there are no bursts of clods or spray.
 - **Water drawing:** four depth shades (a film under 8 pails and where a
   stream has just run on, shallow to
   15, deep to 31, very deep beyond), moving flow marks that point the
