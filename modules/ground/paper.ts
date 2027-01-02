@@ -10,20 +10,21 @@ const CSS = `
 .tw-panels .tw-window { background: #2c2118f5; border: 2px solid #1f160e; border-radius: 5px; box-shadow: inset 0 0 0 1px #8a6d45, 0 6px 20px #0008; }
 .tw-panels .tw-window-title { background: #5a3f28; color: #f7e9c6; border-bottom: 1px solid #1f160e; border-radius: 3px 3px 0 0; padding: 5px 10px; font: 600 15px Georgia, 'Times New Roman', serif; }
 .tw-panels .tw-window-title button { color: #e2c994; padding: 0 4px; }
-.tw-panels .tw-window-body { padding: 8px 10px; }
+.tw-panels .tw-window-body { box-sizing: border-box; padding: 8px 10px; }
 .tw-panels .tw-window-body:has(.ws-paper), .tw-panels .tw-window-body.ws-paper { background: #efe5c8; border-radius: 0 0 3px 3px; padding: 12px 14px; }
 /* Nothing is written smaller than 13 pixels, but for the counts and names in the bag's small squares. */
 .tw-panels, .tw-panels .tw-chat { font-size: 14px; }
 .tw-panels button, .tw-panels input { font: inherit; }
 .tw-panels .tw-window-title button { font-size: 17px; }
-.tw-panels [data-panel="building"], .tw-panels [style*="font-size: 11px"] { font-size: 14px !important; }
-.tw-panels [style*="font-size: 10px"] { font-size: 13px !important; font-weight: 600; }
-.tw-panels [style*="font-size: 9px"] { font-size: 11px !important; line-height: 1.1; text-align: center; color: #b9a98a !important; }
+.tw-panels [data-panel="building"], .tw-panels [style*="calc(11px"] { font-size: 14px !important; }
+.tw-panels [style*="calc(10px"] { font-size: 13px !important; font-weight: 600; }
+.tw-panels [style*="calc(9px"] { font-size: 11px !important; line-height: 1.1; text-align: center; color: #b9a98a !important; }
 .tw-panels [data-panel="quests:tracker"] { background: #2c2118e6 !important; }
 .tw-panels .tw-chat-input::placeholder { color: #c9b78f; opacity: 1; }
 .tw-panels :focus-visible:not(.tw-window) { outline: 3px solid #ffd35c; outline-offset: 1px; box-shadow: 0 0 0 5px #1d1719; }
 .tw-panels .tw-window:focus { outline: none; }
 .ws-paper strong { font-family: Georgia, 'Times New Roman', serif; font-size: 15px; }
+.ws-row { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; }
 .ws-button { padding: 4px 10px; border: 1px solid #8a6d45; border-radius: 3px; background: #f8f0d8; color: #35271a; font: inherit; cursor: pointer; }
 .ws-button:hover:not(:disabled) { background: #fff9e6; }
 .ws-button:disabled { cursor: default; }
@@ -38,19 +39,21 @@ const CSS = `
 .tw-chat .tw-chat-tabs button.active { background: #5a3f28; color: #fff3d2; }
 .tw-chat .tw-chat-log { background: #2c2118d0; }
 .tw-chat .tw-chat-input { background: #2c2118e6; border-color: #8a6d45; }
+/* A phone held upright: rows of buttons wrap, and the tool bar and the board take the page's width. */
+@media (max-width: 700px) {
+  .ws-row { display: flex; flex-wrap: wrap; }
+  .ws-row > .ws-button { flex: 1 0 auto; }
+  .ws-bar { width: calc(100vw - 16px); }
+  .ws-wide { width: calc(100vw - 52px); }
+}
 `;
 /**
- * ENGINE-GAP: https://github.com/djcrafter999/watershed/issues/14. The
- * engine's windows grow past the page: the build window's 24 buildables hid
- * the tool bar and ran off the bottom. Windows end above the tool bar here, or above the bag
- * when that is open, and scroll. Remove when the engine keeps its windows on the page.
+ * ENGINE-GAP: https://github.com/djcrafter999/watershed/issues/23. A long
+ * window at the top right, such as the build window, covers the bag. It ends above the bag
+ * here while that is open. Remove when the engine keeps the two apart.
  */
-const FIT = `
-.tw-panels .tw-window-body { max-height: calc(100vh - 60px); overflow-y: auto; box-sizing: border-box; }
-.tw-dock-top-right { max-height: calc(100vh - 230px); }
-.tw-panels:has(.tw-dock-bottom-right .tw-window:not([hidden])) .tw-dock-top-right { max-height: calc(100vh - 430px); }
-.tw-dock-top-right > * { flex-shrink: 0; }
-.tw-dock-top-right > .tw-window:not([hidden]) { display: flex; flex-direction: column; flex-shrink: 1; min-height: 0; }
+const ABOVE_BAG = `
+.tw-panels:has(.tw-dock-bottom-right .tw-window:not([hidden])) .tw-dock-top-right { max-height: calc(100vh - 430px) !important; }
 `;
 const ID = 'watershed-paper';
 
@@ -59,6 +62,6 @@ export function layPaper(): void {
   if (document.getElementById(ID) !== null) return;
   const style = document.createElement('style');
   style.id = ID;
-  style.textContent = CSS + FIT;
+  style.textContent = CSS + ABOVE_BAG;
   document.head.append(style);
 }

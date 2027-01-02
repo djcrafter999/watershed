@@ -5,6 +5,7 @@ import type { z } from '@flagstone-engine/schema';
 import { WorkedEvent } from '../ground/shared.ts';
 import { refusal } from '../ground/client.ts';
 import type {} from '../survey/client.ts';
+import { TINTS } from '../survey/draw.ts';
 import { type Reading, ReadingEvent, readingText, ReadIntent } from '../survey/shared.ts';
 import type {} from '../tenancy/client.ts';
 import { HOURS_A_DAY } from '../valleyclock/calendar.ts';
@@ -149,6 +150,7 @@ export const board = defineClient(boardModule, (ctx) => {
       el.append(page, canvas);
       const paint = painter(page, say);
       page.style.maxWidth = '512px';
+      page.classList.add('ws-wide');
       let painted: { chart: Chart; at: string } | undefined;
       ctx.onFrame(() => {
         if (!panel.isOpen) return;
@@ -263,10 +265,16 @@ export const board = defineClient(boardModule, (ctx) => {
   });
 
   ctx.effect({
+    id: 'board:noticed-tint',
+    slot: 'world',
+    order: TINTS + 0.1,
+    draw: () => (survey.shown() ? pinned.notices.map(({ x, y }) => ({ kind: 'rect' as const, x, y, w: 1, h: 1, color: NOTICED, alpha: 0.45 })) : []),
+  });
+  ctx.effect({
     id: 'board:noticed',
     slot: 'world',
     order: 51,
-    draw: () => (survey.shown() ? pinned.notices.flatMap(({ x, y }) => [{ kind: 'rect' as const, x, y, w: 1, h: 1, color: NOTICED, alpha: 0.45 }, mark('noticed', x, y)]) : []),
+    draw: () => (survey.shown() ? pinned.notices.map(({ x, y }) => mark('noticed', x, y)) : []),
   });
   return {};
 });

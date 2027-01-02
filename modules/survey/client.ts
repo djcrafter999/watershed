@@ -3,8 +3,9 @@ import { Name } from '@flagstone-engine/sim';
 import type {} from '../crops/client.ts';
 import type {} from '../ground/client.ts';
 import type {} from '../tenancy/client.ts';
+import type { Bounds } from '../ground/draw.ts';
 import { MARKS_SPRITE, type Mark } from '../ground/marks.ts';
-import { FIT_MARKS, FITS, OTHERS, OWN, surveyItems, type SurveyView } from './draw.ts';
+import { FIT_MARKS, FITS, OTHERS, OWN, surveyItems, type SurveyView, TINTS } from './draw.ts';
 import { ReadingEvent, readingText, ReadIntent, surveyModule } from './shared.ts';
 
 /** The survey module's browser API. */
@@ -46,29 +47,29 @@ export const survey = defineClient(surveyModule, (ctx): SurveyClientApi => {
     const id = ctx.self();
     return id === null ? undefined : ctx.entity(id)?.get(Name)?.name;
   };
-  let drawn: { key: string; items: EffectItem[] } = { key: '', items: [] };
-  ctx.effect({
-    id: 'survey:heights',
-    slot: 'world',
-    order: 50,
-    draw: ({ bounds: b }) => {
-      if (!shown) return [];
-      const own = me();
-      const view: SurveyView = {
-        height: ground.height,
-        whose: (x, y) => {
-          const hand = ground.hand(x, y);
-          return hand === undefined ? undefined : hand === own ? 'own' : 'other';
-        },
-        fit: (x, y) => (tenancy.mine(x, y) ? crops.fit(x, y) : undefined),
-      };
-      // How well the tenancy suits the seed goes by the water, which moves: it is worked out once a second.
-      const sown = ground.tools.chosen() === 3 ? Math.floor(performance.now() / 1000) : '';
-      const key = `${ground.version()} ${b.x0} ${b.y0} ${b.x1} ${b.y1} ${own} ${sown}`;
-      if (key !== drawn.key) drawn = { key, items: surveyItems(view, b) };
-      return drawn.items;
-    },
-  });
+  let drawn: { key: string; tints: EffectItem[]; numbers: EffectItem[] } = { key: '', tints: [], numbers: [] };
+  const look = (b: Bounds): typeof drawn => {
+    const own = me();
+    const view: SurveyView = {
+      height: ground.height,
+      whose: (x, y) => {
+        const hand = ground.hand(x, y);
+        return hand === undefined ? undefined : hand === own ? 'own' : 'other';
+      },
+      fit: (x, y) => (tenancy.mine(x, y) ? crops.fit(x, y) : undefined),
+    };
+    // How well the tenancy suits the seed goes by the water, which moves: it is worked out once a second.
+    const sown = ground.tools.chosen() === 3 ? Math.floor(performance.now() / 1000) : '';
+    const key = `${ground.version()} ${b.x0} ${b.y0} ${b.x1} ${b.y1} ${own} ${sown}`;
+    if (key !== drawn.key) {
+      const items = surveyItems(view, b);
+      drawn = { key, tints: items.filter((i) => i.kind === 'rect'), numbers: items.filter((i) => i.kind !== 'rect') };
+    }
+    return drawn;
+  };
+  // The tints lie on the ground and the water, under the crops and their signs; the numbers over everything.
+  ctx.effect({ id: 'survey:tints', slot: 'world', order: TINTS, draw: ({ bounds }) => (shown ? look(bounds).tints : []) });
+  ctx.effect({ id: 'survey:heights', slot: 'world', order: 50, draw: ({ bounds }) => (shown ? look(bounds).numbers : []) });
   ctx.panel({
     id: 'survey:key',
     title: 'Heights',

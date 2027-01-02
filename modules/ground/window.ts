@@ -39,7 +39,7 @@ export function painter(el: HTMLElement, answered: (r: IntentResult) => void): (
       const box = document.createElement('div');
       if (typeof part === 'string') box.textContent = part;
       else {
-        box.style.cssText = 'display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px';
+        box.className = 'ws-row';
         part.forEach((button, b) => {
           const it = document.createElement('button');
           it.type = 'button';

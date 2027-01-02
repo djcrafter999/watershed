@@ -2,6 +2,8 @@ import type { EffectItem } from '@flagstone-engine/client';
 import type { Bounds } from '../ground/draw.ts';
 import { mark } from '../ground/marks.ts';
 
+/** The `order` of the overlay's tints: over the ground and the water, under what grows and its signs. */
+export const TINTS = -9.5;
 export const DIGITS_SPRITE = 'watershed:survey_digits';
 /** Worked ground: the player's own, and another character's. Ground worn or changed by nobody has no tint. */
 export const OWN = 0x2f7dff;

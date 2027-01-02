@@ -43,7 +43,7 @@ again picks the next kit. A click on a works beside the player opens its
 window: a sluice's schedule, a wheel's power, gear and hopper, a pond's
 fish, a trap's eels or a gauge's marks. Anyone may look, and only the
 owner gets the buttons. The first button has the focus, so Tab and Space
-are enough.
+or Enter are enough.
 
 ## Config
 
