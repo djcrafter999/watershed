@@ -19,7 +19,7 @@
         ]
       },
       {
-        "text": "Choose the spade with 1. A tool works on the tile you click beside you, or on the one you face with F; R turns you. Dig each of the three tiles between the brook and the hollow once. You carry two earth: choose the barrow with 2 and tip some out of the way. When the hollow has filled, go back to the miller.",
+        "text": "Choose the spade (key 1). A tool works on the tile you click or tap beside you, or on the one you face with F; R turns you. Dig each of the three tiles between the brook and the hollow once. You carry two earth: choose the barrow (key 2) and tip some out of the way. When the hollow has filled, go back to the miller.",
         "objectives": [
           {
             "custom": "lesson_hollow",
@@ -77,11 +77,11 @@
     "description": "Land of your own, and four crops that suit where they stand.",
     "stages": [
       {
-        "text": "Open the valley map with M: the empty squares are free plots. Stand on one, open the build window with U and claim it.",
+        "text": "Open the valley map (M, or Map on a touch screen): the empty squares are free plots. Stand on one, open the build window (U, or Build) and claim it.",
         "objectives": [
           {
             "flag": "watershed:tenancy_held",
-            "text": "Claim a free plot (M: map, U: claim)"
+            "text": "Claim a free plot (M or Map, then U or Build)"
           }
         ]
       },
@@ -95,7 +95,7 @@
         ]
       },
       {
-        "text": "Idony gave you eight barley and eight turnip seeds: choose them with 3 and plant on your own plot, with a click or F. Two tiles from water is moist, four is dry. Barley likes it dry, turnip moist. The survey overlay (H) shows the ground. The miller wants to hear of it.",
+        "text": "Idony gave you eight barley and eight turnip seeds: choose them (key 3) and plant on your own plot, with a click, a tap or F. Two tiles from water is moist, four is dry. Barley likes it dry, turnip moist. The survey overlay (H, or Heights on a touch screen) shows the ground. The miller wants to hear of it.",
         "objectives": [
           {
             "custom": "lesson_crops",
@@ -122,7 +122,7 @@
     "description": "A sluice of your own, that opens and closes when you said it would.",
     "stages": [
       {
-        "text": "Choose the works with 5 and put the sluice in a ditch, on your tenancy or on common land. It counts once water has stood on its tile.",
+        "text": "Choose the works (key 5) and put the sluice in a ditch, on your tenancy or on common land. It counts once water has stood on its tile.",
         "objectives": [
           {
             "custom": "lesson_sluice",
@@ -131,11 +131,11 @@
         ]
       },
       {
-        "text": "Stand beside the sluice, choose the works with 5 and click it, or face it and press F. In its window a click on a watch, or Tab and Space, opens or closes it: close one at least, and leave another open. Then tell the miller.",
+        "text": "Stand beside the sluice, choose the works (key 5) and click or tap it, or face it and press F. In its window a click or tap on a watch, or Tab and Space, opens or closes it: close one at least, and leave another open. Then tell the miller.",
         "objectives": [
           {
             "custom": "lesson_schedule",
-            "text": "Open your sluice (click or F): close one watch, leave one open"
+            "text": "Open your sluice (click, tap or F): close one watch, leave one open"
           }
         ]
       }
@@ -169,16 +169,16 @@
     "description": "Know what your water does while you are away, and whose hand was in it before you.",
     "stages": [
       {
-        "text": "Choose the works with 5 and put the staff gauge where you want to know the water. Click it, or face it and press F, and set both its marks in its window.",
+        "text": "Choose the works (key 5) and put the staff gauge where you want to know the water. Click or tap it, or face it and press F, and set both its marks in its window.",
         "objectives": [
           {
             "custom": "lesson_gauge",
-            "text": "Place the staff gauge, open it (click or F) and set both marks (5: works)"
+            "text": "Place the staff gauge, open it (click, tap or F) and set both marks (key 5: works)"
           }
         ]
       },
       {
-        "text": "Choose the survey staff with 4 and read a tile that somebody else worked. The miller's leat behind the mill will do. Wat Pellow sells the staff, in the yard east of the mill.",
+        "text": "Choose the survey staff (key 4) and read a tile that somebody else worked. The miller's leat behind the mill will do. Wat Pellow sells the staff, in the yard east of the mill.",
         "objectives": [
           {
             "custom": "lesson_survey",
@@ -196,11 +196,11 @@
         ]
       },
       {
-        "text": "Close the board and tell the miller whose it was, or press E beside the miller to talk over it.",
+        "text": "Close the board and click or tap the miller to tell whose it was, or press E beside the miller to talk over it.",
         "objectives": [
           {
             "talk": "watershed:miller_quern",
-            "text": "Tell the miller, Barnaby Quern (E: talk)"
+            "text": "Tell the miller, Barnaby Quern (click, tap or E)"
           }
         ]
       }

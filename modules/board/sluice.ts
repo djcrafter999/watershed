@@ -6,6 +6,7 @@ import type {} from '../ground/client.ts';
 import type { Extra } from '../works/client.ts';
 import type { Button, View } from '../ground/window.ts';
 import { AgreeIntent, AgreementsEvent, type boardModule, OfferIntent } from './shared.ts';
+import { byHand } from '../ground/touch.ts';
 
 /** "open in watches 1 and 3", "closed all day". */
 export function scheduleText(open: readonly boolean[]): string {
@@ -27,7 +28,7 @@ export function sluice(
   ctx.on(AgreementsEvent, (e) => {
     const own = me();
     const fresh = e.offers.find((o) => o.to === own && !known.offers.some((k) => k.x === o.x && k.y === o.y && k.from === o.from && k.open.join() === o.open.join()));
-    if (fresh !== undefined) ctx.use('ground').tools.say(`${fresh.from} offers you a schedule for the sluice at ${fresh.x}, ${fresh.y}: ${scheduleText(fresh.open)}. Click the sluice, or face it and press F, to answer.`);
+    if (fresh !== undefined) ctx.use('ground').tools.say(`${fresh.from} offers you a schedule for the sluice at ${fresh.x}, ${fresh.y}: ${scheduleText(fresh.open)}. ${byHand('Click the sluice, or face it and press F, to answer.', 'Tap the sluice to answer.')}`);
     known = e;
   });
   /** The schedule being made up for an agreed sluice, and which one it is for. */

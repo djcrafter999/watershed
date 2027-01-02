@@ -635,6 +635,9 @@ All of these were checked on 1.6.0 on 2027-01-02 and are still there.
   with `mapText` in `flagstone.config.ts`.
 - **A speech line lies over its speaker's own name (issue 26).** Both start just above the
   head. No stand-in.
+- **The status line and the chat line name keys on touch screens (issue 31).**
+  "WASD or arrows to walk" and "Press Enter to chat" are fixed texts of the
+  engine. No stand-in; our own texts say what to tap (`modules/ground/touch.ts`).
 - **A click on somebody's head misses them (issue 16).** People are half a
   tile taller than their tile, and only a click on that tile counts. No
   workaround; nothing waits on it.

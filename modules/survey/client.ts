@@ -5,6 +5,7 @@ import type {} from '../ground/client.ts';
 import type {} from '../tenancy/client.ts';
 import type { Bounds } from '../ground/draw.ts';
 import { MARKS_SPRITE, type Mark } from '../ground/marks.ts';
+import { byHand } from '../ground/touch.ts';
 import { FIT_MARKS, FITS, OTHERS, OWN, surveyItems, type SurveyView, TINTS } from './draw.ts';
 import { ReadingEvent, readingText, ReadIntent, surveyModule } from './shared.ts';
 
@@ -32,7 +33,7 @@ export const survey = defineClient(surveyModule, (ctx): SurveyClientApi => {
   ground.tools.add({
     slot: 4,
     name: 'Staff',
-    hint: 'Reads a tile; H shows all heights',
+    hint: byHand('Reads a tile; H shows all heights', 'Reads a tile; Heights shows all'),
     icon: { sprite: 'watershed:items', animation: 'survey_staff' },
     use: (at) => ctx.send(ReadIntent, at),
     refusal: (code) => (code === 'no_staff' ? 'You have no survey staff. Wat Pellow sells them, in the yard east of the mill.' : undefined),

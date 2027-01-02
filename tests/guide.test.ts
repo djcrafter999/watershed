@@ -1,6 +1,7 @@
+import { readFileSync } from 'node:fs';
 import { scenario } from '@flagstone-engine/testkit';
 import { expect, test } from 'vitest';
-import { type Guide, guideItems, hinter, PATIENCE_MS, pointer, type Standing } from '../modules/lessons/guide.ts';
+import { type Guide, guideItems, HINTS, hinter, PATIENCE_MS, pointer, type Standing } from '../modules/lessons/guide.ts';
 import { BANK, LEVEL } from '../modules/lessons/shared.ts';
 import { HOLLOW, MILL, POND } from '../tools/wend.ts';
 import { idOf, openGame, startMap } from './support/game.ts';
@@ -101,4 +102,23 @@ scenario('a player who comes back at once, as on a page reload, is told of the m
   await world.advance({ seconds: 1 });
   expect(idOf(after)).toBe(id);
   expect(after.events().find((e) => e.name === 'lessons:guide')?.data).toEqual(guide);
+});
+
+/** A key by its name: M, F or 1, "press", or a click. */
+const KEYED = /\b(press|click|key|Tab|Space)\b|\b[B-HJ-Z]\b|\b[1-5]\b/i;
+
+test('a hint that names a key or a click says what to tap on a touch screen, and names no key there', () => {
+  for (const { id, text, touch } of HINTS) {
+    expect(touch !== undefined, id).toBe(/\b(press|click)\b/i.test(text));
+    if (touch !== undefined) expect(touch, id).toMatch(/\btap\b/i);
+    expect(touch ?? text, id).not.toMatch(KEYED);
+  }
+});
+
+test('a lesson text that names a key to open or click something says it for a touch screen too', () => {
+  const quests = JSON.parse(readFileSync(new URL('../content/quests/quests.json', import.meta.url), 'utf8')) as { stages: { text: string; objectives: { text?: string }[] }[] }[];
+  const texts = quests.flatMap((q) => q.stages.flatMap((s) => [s.text, ...s.objectives.map((o) => o.text ?? '')]));
+  const keyed = texts.filter((text) => /\bclick\b|\b[EFHMU]\b/.test(text));
+  expect(keyed.length).toBeGreaterThan(5);
+  for (const text of keyed) expect(text).toMatch(/\btap\b|touch screen|\bor Map\b/);
 });
