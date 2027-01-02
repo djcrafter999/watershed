@@ -16,9 +16,9 @@ const CSS = `
 .tw-panels, .tw-panels .tw-chat { font-size: 14px; }
 .tw-panels button, .tw-panels input { font: inherit; }
 .tw-panels .tw-window-title button { font-size: 17px; }
-.tw-panels [data-panel="building"], .tw-panels [style*="font-size: 11px"] { font-size: 14px !important; }
-.tw-panels [style*="font-size: 10px"] { font-size: 13px !important; font-weight: 600; }
-.tw-panels [style*="font-size: 9px"] { font-size: 11px !important; line-height: 1.1; text-align: center; color: #b9a98a !important; }
+.tw-panels [data-panel="building"], .tw-panels [style*="calc(11px"] { font-size: 14px !important; }
+.tw-panels [style*="calc(10px"] { font-size: 13px !important; font-weight: 600; }
+.tw-panels [style*="calc(9px"] { font-size: 11px !important; line-height: 1.1; text-align: center; color: #b9a98a !important; }
 .tw-panels [data-panel="quests:tracker"] { background: #2c2118e6 !important; }
 .tw-panels .tw-chat-input::placeholder { color: #c9b78f; opacity: 1; }
 .tw-panels :focus-visible:not(.tw-window) { outline: 3px solid #ffd35c; outline-offset: 1px; box-shadow: 0 0 0 5px #1d1719; }
@@ -39,14 +39,21 @@ const CSS = `
 .tw-chat .tw-chat-tabs button.active { background: #5a3f28; color: #fff3d2; }
 .tw-chat .tw-chat-log { background: #2c2118d0; }
 .tw-chat .tw-chat-input { background: #2c2118e6; border-color: #8a6d45; }
-/* A phone held upright: rows of buttons wrap, the tool bar and the board take the page's width, and a window at the side lies over the day and the weather. */
+/* A phone held upright: rows of buttons wrap, and the tool bar and the board take the page's width. */
 @media (max-width: 700px) {
   .ws-row { display: flex; flex-wrap: wrap; }
   .ws-row > .ws-button { flex: 1 0 auto; }
   .ws-bar { width: calc(100vw - 16px); }
   .ws-wide { width: calc(100vw - 52px); }
-  .tw-panels .tw-dock-top-right { z-index: 1; }
 }
+`;
+/**
+ * ENGINE-GAP: https://github.com/djcrafter999/watershed/issues/23. A long
+ * window at the top right, such as the build window, covers the bag. It ends above the bag
+ * here while that is open. Remove when the engine keeps the two apart.
+ */
+const ABOVE_BAG = `
+.tw-panels:has(.tw-dock-bottom-right .tw-window:not([hidden])) .tw-dock-top-right { max-height: calc(100vh - 430px) !important; }
 `;
 const ID = 'watershed-paper';
 
@@ -55,6 +62,6 @@ export function layPaper(): void {
   if (document.getElementById(ID) !== null) return;
   const style = document.createElement('style');
   style.id = ID;
-  style.textContent = CSS;
+  style.textContent = CSS + ABOVE_BAG;
   document.head.append(style);
 }
