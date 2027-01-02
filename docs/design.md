@@ -537,7 +537,9 @@ The engine's own windows (bag, shop, talk) have the same frame and a dark page.
   thing matters (the miller, the way to the Lesson Ground, spade, barrow,
   heights, a bank's earth, the way back to the miller, free land, the
   first seed, wetness), each until the character has done it, kept in the
-  browser. Full hands, empty hands and a put-away spade are told each time.
+  browser. On a touch screen the hints, the tool bar's line and the refusals
+  say what to tap instead of the keys; lesson texts name both. Full hands,
+  empty hands and a put-away spade are told each time.
   The hollow and the pond tile have a frame while their lesson
   runs, each tile to dig or tip on an arrow until it is done, and from
   further off a blue arrow by the player points there, and back to the

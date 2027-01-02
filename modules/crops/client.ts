@@ -1,6 +1,7 @@
 import { defineClient, type EffectItem } from '@flagstone-engine/client';
 import { Bag } from '@flagstone-engine/inventory/shared';
 import type {} from '../ground/client.ts';
+import { byHand } from '../ground/touch.ts';
 import { NearEvent } from '../ground/shared.ts';
 import { ChunkTiles, placeOf } from '../ground/tiles.ts';
 import type {} from '../valleyclock/client.ts';
@@ -115,7 +116,7 @@ export const crops = defineClient(cropsModule, (ctx): CropsClientApi => {
       const s = seed();
       const kind = [...kinds.values()].find((k) => k.seed === s);
       if (kind === undefined) return 'Cuts ripe crops; you have no seed';
-      return `Plants ${kind.name.toLowerCase()}, cuts ripe crops${seeds().length > 1 ? ' (3: next seed)' : ''}`;
+      return `Plants ${kind.name.toLowerCase()}, cuts ripe crops${seeds().length > 1 ? byHand(' (3: next seed)', ' (again: next seed)') : ''}`;
     },
     // The key again goes to the next seed in the bag; after the last the tool is put away.
     again: () => {

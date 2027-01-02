@@ -23,6 +23,7 @@ import {
 import { ChunkTiles, placeOf } from './tiles.ts';
 import { faceKeys } from './face.ts';
 import { type ToolBar, toolBar } from './tools.ts';
+import { byHand } from './touch.ts';
 
 /** The ground module's browser API. */
 export interface GroundClientApi extends GroundView {
@@ -45,12 +46,12 @@ type Tile = { readonly x: number; readonly y: number };
 const STOPPED: Readonly<Record<string, string>> = {
   too_far: 'You walked away from the work.',
   no_spade: 'You need a spade to dig. The miller hands them out.',
-  too_much_earth: 'You can carry no more earth. Press 2 and tip some out.',
+  too_much_earth: byHand('You can carry no more earth. Press 2 and tip some out.', 'You can carry no more earth. Tap the barrow and tip some out.'),
   works_here: 'A works stands here. Take it up first.',
   barrow_full: 'Tip the earth out of the barrow first.',
   trade_earth: 'You could not carry the earth after this trade.',
   trade_earth_theirs: 'They could not carry the earth after this trade.',
-  no_earth: 'You have no earth to tip. Press 1 and dig some.',
+  no_earth: byHand('You have no earth to tip. Press 1 and dig some.', 'You have no earth to tip. Tap the spade and dig some.'),
   too_deep: 'This tile cannot go any deeper.',
   river_bed: "The bed of the Wend is the manor's water. Nobody works it.",
   too_high: 'This tile cannot go any higher.',
@@ -144,10 +145,10 @@ export const ground = defineClient(groundModule, (ctx): GroundClientApi => {
   const tools = toolBar(ctx, ctx.config, refusal);
   faceKeys(ctx, tools);
   const icon = (animation: string) => ({ sprite: 'watershed:items', animation });
-  tools.add({ slot: 1, name: 'Spade', hint: 'Click beside you, or F: dig', icon: icon('spade'), use: (at) => ctx.send(DigIntent, at) });
+  tools.add({ slot: 1, name: 'Spade', hint: byHand('Click beside you, or F: dig', 'Tap beside you: dig'), icon: icon('spade'), use: (at) => ctx.send(DigIntent, at) });
   /** What the barrow lays: earth always, then turf and stone while there is some in the bag. */
   const loads = [
-    { item: EARTH, hint: 'Click beside you, or F: tip', use: (at: Tile) => ctx.send(TipIntent, at) },
+    { item: EARTH, hint: byHand('Click beside you, or F: tip', 'Tap beside you: tip'), use: (at: Tile) => ctx.send(TipIntent, at) },
     { item: TURF, hint: 'Turfs a raised tile', use: (at: Tile) => ctx.send(CoverIntent, { ...at, with: 'turf' }) },
     { item: STONE, hint: 'Faces a raised tile with stone', use: (at: Tile) => ctx.send(CoverIntent, { ...at, with: 'stone' }) },
   ] as const;
@@ -164,7 +165,7 @@ export const ground = defineClient(groundModule, (ctx): GroundClientApi => {
     icon: icon('hand_barrow'),
     hint: () => {
       const { have, now } = barrow();
-      return `${now.hint}${have.length > 1 ? ' (2: next load)' : ''}`;
+      return `${now.hint}${have.length > 1 ? byHand(' (2: next load)', ' (again: next load)') : ''}`;
     },
     // The key again goes to the next load; after the last the tool is put away.
     again: () => {

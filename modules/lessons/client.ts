@@ -6,6 +6,7 @@ import { Name } from '@flagstone-engine/sim';
 import { EARTH } from '../ground/shared.ts';
 import type {} from '../ground/client.ts';
 import { wantsStill } from '../ground/still.ts';
+import { byHand } from '../ground/touch.ts';
 import type {} from '../survey/client.ts';
 import type {} from '../tenancy/client.ts';
 import { TENANCY_HELD } from '../tenancy/shared.ts';
@@ -127,7 +128,8 @@ export const lessons = defineClient(lessonsModule, (ctx) => {
         const s = standing();
         if (name === undefined || s === undefined) return;
         next ??= hintsOf(name);
-        const text = next(s, now)?.text ?? '';
+        const hint = next(s, now);
+        const text = hint === undefined ? '' : byHand(hint.text, hint.touch ?? hint.text);
         if (text === last) return;
         last = text;
         el.textContent = text;

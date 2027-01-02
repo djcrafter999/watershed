@@ -3,6 +3,7 @@ import { Bag } from '@flagstone-engine/inventory/shared';
 import type { IntentResult } from '@flagstone-engine/sim';
 import { layPaper } from './paper.ts';
 import { EARTH, type GroundConfig, type groundModule, HAND_BARROW, WHEELBARROW } from './shared.ts';
+import { byHand } from './touch.ts';
 
 /** How long the bar shows a message. */
 const SAY_MS = 7000;
@@ -106,7 +107,7 @@ export function toolBar(
 
   const hint = (): string => {
     const h = chosen === null ? undefined : tools.get(chosen)?.hint;
-    return (typeof h === 'function' ? h() : h) ?? 'Press 1 to 5 for a tool';
+    return (typeof h === 'function' ? h() : h) ?? byHand('Press 1 to 5 for a tool', 'Tap a tool to choose it');
   };
   /** Earth in the bag and the most that can be carried, as `2 / 6`. */
   const earth = (): string => {

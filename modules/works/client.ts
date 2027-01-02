@@ -4,6 +4,7 @@ import { Bag } from '@flagstone-engine/inventory/shared';
 import { type ComponentValue, Name } from '@flagstone-engine/sim';
 import type { z } from '@flagstone-engine/schema';
 import type {} from '../ground/client.ts';
+import { byHand } from '../ground/touch.ts';
 import type {} from '../valleyclock/client.ts';
 import type {} from '../water/client.ts';
 import { MAX_PAILS } from '../water/shared.ts';
@@ -137,7 +138,7 @@ export const works = defineClient(worksModule, (ctx): WorksClientApi => {
     hint: () => {
       const k = kit();
       const kind = [...kinds.values()].find((w) => w.kit === k);
-      return kind === undefined ? 'Click your works, or F: open it. No kit' : `Places: ${kind.name.toLowerCase()}${kits().length > 1 ? ' (5: next kit)' : ''}`;
+      return kind === undefined ? byHand('Click your works, or F: open it. No kit', 'Tap your works: open it. No kit') : `Places: ${kind.name.toLowerCase()}${kits().length > 1 ? byHand(' (5: next kit)', ' (again: next kit)') : ''}`;
     },
     again: () => {
       const have = kits();
@@ -180,7 +181,7 @@ export const works = defineClient(worksModule, (ctx): WorksClientApi => {
         off: !mine,
         press: () => ctx.send(ScheduleIntent, { entity: id, open: open.map((o, j) => (j === i ? !o : o)) }),
       })),
-      `It is ${open[(watch ?? 1) - 1] === true ? 'open' : 'closed'} now. A watch is one real hour.${mine ? ' Click a watch, or Tab and Space, to open or close it.' : ''}`,
+      `It is ${open[(watch ?? 1) - 1] === true ? 'open' : 'closed'} now. A watch is one real hour.${mine ? byHand(' Click a watch, or Tab and Space, to open or close it.', ' Tap a watch to open or close it.') : ''}`,
     ];
   };
   const mill = (id: number, hopper: ComponentValue<typeof Hopper> | undefined, mine: boolean): View['parts'] => {

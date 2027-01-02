@@ -116,3 +116,13 @@ test('a touch button opens and closes what its key does, and shows whether it is
   }
   vi.unstubAllGlobals();
 });
+
+test('words follow the screen: what to tap on a touch screen, else the keys', async () => {
+  for (const coarse of [true, false]) {
+    vi.resetModules();
+    vi.stubGlobal('matchMedia', (query: string) => ({ matches: coarse && query === '(pointer: coarse)' }));
+    const { refusal } = await import('../modules/ground/client.ts');
+    expect(refusal('no_earth')).toBe(`You have no earth to tip. ${coarse ? 'Tap the spade' : 'Press 1'} and dig some.`);
+  }
+  vi.unstubAllGlobals();
+});
